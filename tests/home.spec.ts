@@ -37,6 +37,15 @@ test.describe("testing the home page", () => {
       await expect(
         page.getByRole("link", { name: /gen iv \(sinnoh\)/i }),
       ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen v \(unova\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen vi \(kalos\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen vii \(alola\)/i }),
+      ).toBeVisible();
     });
 
     test("the nav bar works", async ({ page }) => {
@@ -79,6 +88,15 @@ test.describe("testing the home page", () => {
       await expect(
         page.getByRole("link", { name: /gen iv \(sinnoh\)/i }),
       ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen v \(unova\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen vi \(kalos\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen vii \(alola\)/i }),
+      ).toBeVisible();
     });
 
     test("the nav bar should be visible on the Pokémon info pages", async ({
@@ -100,6 +118,15 @@ test.describe("testing the home page", () => {
       ).toBeVisible();
       await expect(
         page.getByRole("link", { name: /gen iv \(sinnoh\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen v \(unova\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen vi \(kalos\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /gen vii \(alola\)/i }),
       ).toBeVisible();
     });
   });
