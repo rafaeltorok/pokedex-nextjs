@@ -4,7 +4,7 @@ export default function ListLoading() {
       <h1
         className="
           mt-6 mb-2
-          text-2xl text-center
+          text-4xl text-center
           text-gray-300 dark:text-gray-600/50
           font-bold
           p-2
