@@ -37,6 +37,30 @@ test.describe("testing the Search bar component", () => {
     await expect(
       page.getByRole("searchbox", { name: "Search bar", exact: true }),
     ).toBeVisible();
+
+    // Navigate to the Gen V (Unova) Pokédex page
+    await navigateToPokedexPage("unova", page);
+
+    // Assert the search bar is visible
+    await expect(
+      page.getByRole("searchbox", { name: "Search bar", exact: true }),
+    ).toBeVisible();
+
+    // Navigate to the Gen VI (Kalos) Pokédex page
+    await navigateToPokedexPage("kalos", page);
+
+    // Assert the search bar is visible
+    await expect(
+      page.getByRole("searchbox", { name: "Search bar", exact: true }),
+    ).toBeVisible();
+
+    // Navigate to the Gen VII (Alola) Pokédex page
+    await navigateToPokedexPage("alola", page);
+
+    // Assert the search bar is visible
+    await expect(
+      page.getByRole("searchbox", { name: "Search bar", exact: true }),
+    ).toBeVisible();
   });
 
   test("the search bar can be typed on", async ({ page }) => {

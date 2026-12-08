@@ -28,6 +28,24 @@ test.describe("testing the Pokémon per page selector", () => {
 
     // Assert the selector is present within the page
     await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+
+    // Navigate to the Gen V (Unova) page
+    await navigateToPokedexPage("unova", page);
+
+    // Assert the selector is present within the page
+    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+
+    // Navigate to the Gen VI (Kalos) page
+    await navigateToPokedexPage("kalos", page);
+
+    // Assert the selector is present within the page
+    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+
+    // Navigate to the Gen VII (Alola) page
+    await navigateToPokedexPage("alola", page);
+
+    // Assert the selector is present within the page
+    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
   });
 
   test.describe("testing the selector functionality", () => {

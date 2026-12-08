@@ -65,6 +65,54 @@ test.describe("testing the Pokédex pages", () => {
     await expect(page.getByText(/piplup/i)).toBeVisible();
   });
 
+  test("the Unova Pokédex page should display the correct Pokémon", async ({
+    page,
+  }) => {
+    // Navigate to a Pokédex page
+    await page.goto("/unova");
+
+    // Confirm it is the correct one
+    await expect(page).toHaveURL("/unova");
+    await expect(page.getByText(/unova pokédex/i)).toBeVisible();
+
+    // Assert the Pokémon from the current generation are the ones being displayed
+    await expect(page.getByText(/snivy/i)).toBeVisible();
+    await expect(page.getByText(/tepig/i)).toBeVisible();
+    await expect(page.getByText(/oshawott/i)).toBeVisible();
+  });
+
+  test("the Kalos Pokédex page should display the correct Pokémon", async ({
+    page,
+  }) => {
+    // Navigate to a Pokédex page
+    await page.goto("/kalos");
+
+    // Confirm it is the correct one
+    await expect(page).toHaveURL("/kalos");
+    await expect(page.getByText(/kalos pokédex/i)).toBeVisible();
+
+    // Assert the Pokémon from the current generation are the ones being displayed
+    await expect(page.getByText(/chespin/i)).toBeVisible();
+    await expect(page.getByText(/fennekin/i)).toBeVisible();
+    await expect(page.getByText(/froakie/i)).toBeVisible();
+  });
+
+  test("the Alola Pokédex page should display the correct Pokémon", async ({
+    page,
+  }) => {
+    // Navigate to a Pokédex page
+    await page.goto("/alola");
+
+    // Confirm it is the correct one
+    await expect(page).toHaveURL("/alola");
+    await expect(page.getByText(/alola pokédex/i)).toBeVisible();
+
+    // Assert the Pokémon from the current generation are the ones being displayed
+    await expect(page.getByText(/rowlet/i)).toBeVisible();
+    await expect(page.getByText(/litten/i)).toBeVisible();
+    await expect(page.getByText(/popplio/i)).toBeVisible();
+  });
+
   test("a Pokémon entry can be clicked on", async ({ page }) => {
     // Navigate to a Pokédex page
     await page.goto("/kanto");

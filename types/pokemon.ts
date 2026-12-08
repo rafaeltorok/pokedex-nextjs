@@ -23,7 +23,7 @@ export interface Pokemon {
   sprites: {
     other: {
       home: {
-        front_default: string;
+        front_default: string | null;
       };
     };
     versions: {
@@ -33,6 +33,9 @@ export interface Pokemon {
       "generation-iv"?: GenerationIcons;
       "generation-v"?: GenerationIcons;
       "generation-vi"?: GenerationIcons;
+      "generation-vii"?: GenerationIcons;
+      "generation-viii"?: GenerationIcons;
+      "generation-ix"?: GenerationIcons;
     };
   };
   types: PokemonType[];

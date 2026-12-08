@@ -34,7 +34,7 @@ export default async function HoennList(props: {
       <h1
         className="
           mx-auto mt-8 mb-2
-          text-2xl text-center
+          text-4xl text-center
           font-bold
           [text-shadow:1px_1px_0_#000]
         "
