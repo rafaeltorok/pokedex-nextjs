@@ -59,23 +59,32 @@ export default function NavBar() {
           </div>
 
           <div
-            className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] w-full space-y-1"
+            className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] w-full space-y-1 text-2xl overflow-auto"
             onClick={() => setIsNavOpen(false)}
           >
-            <Link className="bg-black/25 w-full text-center p-5" href="/">
+            <Link className="w-full text-center p-5" href="/">
               Home
             </Link>
-            <Link className="bg-black/25 w-full text-center p-5" href="/kanto">
+            <Link className="w-full text-center p-5" href="/kanto">
               Gen I (Kanto)
             </Link>
-            <Link className="bg-black/25 w-full text-center p-5" href="/johto">
+            <Link className="w-full text-center p-5" href="/johto">
               Gen II (Johto)
             </Link>
-            <Link className="bg-black/25 w-full text-center p-5" href="/hoenn">
+            <Link className="w-full text-center p-5" href="/hoenn">
               Gen III (Hoenn)
             </Link>
-            <Link className="bg-black/25 w-full text-center p-5" href="/sinnoh">
+            <Link className="w-full text-center p-5" href="/sinnoh">
               Gen IV (Sinnoh)
+            </Link>
+            <Link className="w-full text-center p-5" href="/unova">
+              Gen V (Unova)
+            </Link>
+            <Link className="w-full text-center p-5" href="/kalos">
+              Gen VI (Kalos)
+            </Link>
+            <Link className="w-full text-center p-5" href="/alola">
+              Gen VII (Alola)
             </Link>
           </div>
         </div>
@@ -88,6 +97,9 @@ export default function NavBar() {
           <Link href="/johto">Gen II (Johto)</Link>
           <Link href="/hoenn">Gen III (Hoenn)</Link>
           <Link href="/sinnoh">Gen IV (Sinnoh)</Link>
+          <Link href="/unova">Gen V (Unova)</Link>
+          <Link href="/kalos">Gen VI (Kalos)</Link>
+          <Link href="/alola">Gen VII (Alola)</Link>
         </div>
       </div>
     </nav>
