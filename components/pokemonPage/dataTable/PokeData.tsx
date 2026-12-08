@@ -170,7 +170,7 @@ export default function PokeData({
       <div className="sm:flex">
         {/* Wrapper for the title, sprite picture and types */}
         <div className="sm:flex sm:flex-col sm:w-1/2 sm:m-2 sm:mr-0.75 sm:mb-0.75">
-          {/* Table title - Pokémon name and ID number */}
+          {/* Table title - Pokémon name, ID number and Sprite icon */}
           <Title
             id={pokemonData.id}
             name={pokemonData.name}
