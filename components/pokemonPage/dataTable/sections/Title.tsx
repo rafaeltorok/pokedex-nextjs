@@ -9,7 +9,7 @@ import capitalize from "@/utils/capitalize";
 interface TitleProps {
   id: number;
   name: string;
-  spriteIcon: string;
+  spriteIcon: string | null | undefined;
 }
 
 export default function Title({ id, name, spriteIcon }: TitleProps) {
@@ -47,7 +47,7 @@ export default function Title({ id, name, spriteIcon }: TitleProps) {
           />
         )}
         <Image
-          src={spriteIcon}
+          src={spriteIcon || ""}
           width={50}
           height={50}
           alt="Pokémon sprite icon"

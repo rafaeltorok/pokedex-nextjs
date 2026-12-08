@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 
-export default function SpritePicture({ url }: { url: string }) {
+export default function SpritePicture({ url }: { url: string | null }) {
   const [loading, setLoading] = useState(true);
 
   return (
@@ -22,7 +22,7 @@ export default function SpritePicture({ url }: { url: string }) {
       )}
 
       <Image
-        src={url}
+        src={url || ""}
         width={300}
         height={300}
         alt="Pokémon picture"

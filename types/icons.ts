@@ -5,7 +5,9 @@ export type generationName =
   | "generation-iii"
   | "generation-iv"
   | "generation-v"
-  | "generation-vi";
+  | "generation-vi"
+  | "generation-vii"
+  | "generation-viii";
 
 export interface GenerationIcons {
   icons: {
