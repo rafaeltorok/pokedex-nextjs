@@ -8,7 +8,7 @@
 
 ## About
 
-A Pokédex style web app that presents a list containing all of the Pokémon from Generations I to VIII (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos and Alola). Users can select each Pokémon to obtain more info about their base stats, types, abilities and evolutions.
+A Pokédex style web app that presents a list containing all of the Pokémon from Generations I to VII (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos and Alola). Users can select each Pokémon to obtain more info about their base stats, types, abilities and evolutions.
 
 ### Screenshots
 
