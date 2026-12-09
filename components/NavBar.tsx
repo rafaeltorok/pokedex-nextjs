@@ -28,7 +28,7 @@ export default function NavBar() {
       className="
         flex gap-2
         font-bold
-        bg-gray-700
+        bg-gray-700/50
         px-2
         w-full
         justify-center
@@ -37,7 +37,7 @@ export default function NavBar() {
       "
     >
       {/* Mobile version (Hamburger style menu) */}
-      <section className="MOBILE-MENU flex lg:hidden w-full">
+      <section className="MOBILE-MENU flex lg:hidden w-full py-2">
         {/* Renders the 3 horizontal lines for the closed Mobile menu */}
         <div
           className="HAMBURGER-ICON space-y-2 p-1"
@@ -71,7 +71,7 @@ export default function NavBar() {
 
           {/* Hamburger menu links */}
           <div
-            className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] w-full space-y-1 text-2xl overflow-auto"
+            className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] max-h-[80%] space-y-1 text-2xl overflow-scroll scrollbar-thin"
             onClick={() => setMobileMenuOpen(false)}
           >
             <Link className="w-full text-center p-5" href="/">
@@ -143,7 +143,7 @@ function renderDropdownMenu(label: string, options: MenuOption[]) {
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          className="DropdownMenuContent flex flex-col bg-gray-700 px-2 py-3 rounded-bl-xl rounded-br-xl"
+          className="DropdownMenuContent flex flex-col bg-gray-700/50 px-2 py-3 rounded-bl-xl rounded-br-xl backdrop-blur-sm"
           sideOffset={5}
         >
           {options.map((option: MenuOption) => (
