@@ -213,7 +213,7 @@ export default function PokeData({
         </div>
 
         {/* Evolution section */}
-        <div className="sm:bg-gray-800 sm:flex-col sm:w-1/2 sm:m-2 sm:ml-0.75 sm:mt-0.75">
+        <div className="sm:bg-gray-800 sm:flex-col sm:w-1/2 sm:m-2 sm:ml-0.75 sm:mt-0.75 bg-gradient-to-t from-gray-700 via-gray-800 to-gray-900">
           <Evolution
             evolutionChain={evolutionChain}
             currentName={pokemonData.name}

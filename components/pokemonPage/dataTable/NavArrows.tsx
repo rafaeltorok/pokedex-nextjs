@@ -24,8 +24,8 @@ export default function NavArrows({
             text-4xl
             p-1
             rounded
-            bg-gray-900
-            hover:bg-gray-700 active:bg-gray-600
+            bg-gray-900/50
+            hover:bg-gray-700/50 active:bg-gray-600/50
             sm:top-1/2 sm:right-full -translate-y-1/2
           "
         >
@@ -42,8 +42,8 @@ export default function NavArrows({
             text-4xl
             p-1
             rounded
-            bg-gray-900
-            hover:bg-gray-700 active:bg-gray-600
+            bg-gray-900/50
+            hover:bg-gray-700/50 active:bg-gray-600/50
             sm:top-1/2 sm:left-full -translate-y-1/2
           "
         >

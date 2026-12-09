@@ -6,7 +6,7 @@ export default function Footer() {
       className="
         flex flex-col sm:flex-row
         w-full
-        bg-gray-700
+        bg-gray-700/50
         bottom-0
         p-3
         text-sm

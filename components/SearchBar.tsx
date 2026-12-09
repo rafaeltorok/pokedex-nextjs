@@ -25,7 +25,7 @@ export default function SearchBar() {
     <div className="mx-auto">
       <input
         aria-label="Search bar"
-        className="bg-gray-700 p-2 my-4 rounded w-[275px]"
+        className="bg-gray-800 p-2 my-4 rounded w-[275px]"
         type="search"
         placeholder="Search Pokémon..."
         defaultValue={searchParams.get("query")?.toString()}

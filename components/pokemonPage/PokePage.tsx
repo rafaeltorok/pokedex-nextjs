@@ -97,8 +97,8 @@ export default async function PokePage({
           w-full p-2
           mx-auto my-5 text-xl text-center
           border-2 border-gray-700 rounded
-          bg-gray-900
-          hover:bg-gray-700 active:bg-gray-600
+          bg-gray-900/50
+          hover:bg-gray-700/50 active:bg-gray-600/50
           cursor-pointer
         "
       >
