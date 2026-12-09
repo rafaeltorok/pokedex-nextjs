@@ -4,11 +4,11 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 
 export default function NavBar() {
-  const [isNavOpen, setIsNavOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Prevents background page scrolling while the Hamburger menu is open
+  // Prevents background page scrolling while the Mobile menu is open
   useEffect(() => {
-    if (isNavOpen) {
+    if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -32,17 +32,17 @@ export default function NavBar() {
       <section className="MOBILE-MENU flex lg:hidden w-full">
         <div
           className="HAMBURGER-ICON space-y-2 p-1"
-          onClick={() => setIsNavOpen((prev) => !prev)}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
         >
           <span className="block h-0.5 w-8 bg-gray-500"></span>
           <span className="block h-0.5 w-8 bg-gray-500"></span>
           <span className="block h-0.5 w-8 bg-gray-500"></span>
         </div>
 
-        <div className={isNavOpen ? "showMenuNav" : "hideMenuNav"}>
+        <div className={mobileMenuOpen ? "showMenuNav" : "hideMenuNav"}>
           <div
             className="CROSS-ICON absolute top-0 right-0 px-8 py-8"
-            onClick={() => setIsNavOpen(false)}
+            onClick={() => setMobileMenuOpen(false)}
           >
             <svg
               className="h-8 w-8 text-gray-600"
@@ -60,7 +60,7 @@ export default function NavBar() {
 
           <div
             className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] w-full space-y-1 text-2xl overflow-auto"
-            onClick={() => setIsNavOpen(false)}
+            onClick={() => setMobileMenuOpen(false)}
           >
             <Link className="w-full text-center p-5" href="/">
               Home
