@@ -29,9 +29,9 @@ export default function NavBar() {
         flex gap-2
         font-bold
         bg-gray-700
+        px-2
         w-full
         justify-center
-        p-2
         [text-shadow:1px_1px_0_#000]
         overflow-auto
       "
@@ -104,8 +104,8 @@ export default function NavBar() {
 
       {/* Desktop version (Dropdown menus) */}
       <div className="DESKTOP-MENU hidden lg:flex items-center w-full">
-        <div className="space-x-8">
-          <Link href="/">Home</Link>
+        <div className="space-x-5">
+          <Link href="/" className="cursor-pointer hover:bg-gray-500 p-2">Home</Link>
 
           {/* 1st dropdown menu - Gens I to III (Kanto to Hoenn) */}
           {renderDropdownMenu("Gens I-III", [
@@ -136,20 +136,20 @@ function renderDropdownMenu(label: string, options: MenuOption[]) {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="IconButton" aria-label="Customise options">
+        <button className="IconButton cursor-pointer hover:bg-gray-500 p-2" aria-label="Customise options">
           {label}
         </button>
       </DropdownMenu.Trigger>
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          className="DropdownMenuContent flex flex-col bg-gray-700 p-2 space-y-2 rounded-bl-xl rounded-br-xl"
+          className="DropdownMenuContent flex flex-col bg-gray-700 px-2 py-3 rounded-bl-xl rounded-br-xl"
           sideOffset={5}
         >
           {options.map((option: MenuOption) => (
             <DropdownMenu.Item
               key={option.link}
-              className="DropdownMenuItem"
+              className="DropdownMenuItem hover:bg-gray-500 p-1 hover:rounded"
               asChild
             >
               <Link href={option.link}>{option.name}</Link>
