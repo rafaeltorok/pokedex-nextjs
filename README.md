@@ -21,9 +21,11 @@ A Pokédex style web app that presents a list containing all of the Pokémon fro
 
 #### Mobile web UI
 
-<div style="display: flex; gap: 1rem;">
+<div style="display: flex; gap: 0.75rem;">
   <img src="./resources/screenshots/mobile-pokedex-list-view.png" alt="Pokédex list view on mobile" height=400 />
-  <img src="./resources/screenshots/mobile-pokemon-info-view.png" alt="Pokémon info card view on mobile" height=400 />
+  <img src="./resources/screenshots/mobile-pokemon-info-view-1.png" alt="Pokémon info card view on mobile" height=400 />
+  <img src="./resources/screenshots/mobile-pokemon-info-view-2.png" alt="Pokémon info card view on mobile" height=400 />
+  <img src="./resources/screenshots/mobile-pokemon-info-view-3.png" alt="Pokémon info card view on mobile" height=400 />
 </div>
 
 ## Usage
