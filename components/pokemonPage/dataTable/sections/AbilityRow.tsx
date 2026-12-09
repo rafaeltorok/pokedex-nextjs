@@ -31,7 +31,7 @@ export default function AbilityRow({
             "bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800" :
             "bg-gradient-to-r from-gray-500 via-gray-600 to-gray-700"
           }
-          hover:bg-gray-400 active:bg-gray-300
+          hover:bg-none active:bg-none hover:bg-gray-500 active:bg-gray-400
           cursor-pointer
         `}
       >
@@ -49,7 +49,7 @@ export default function AbilityRow({
             "bg-gradient-to-r from-gray-800 via-gray-700 to-gray-600" :
             "bg-gradient-to-r from-gray-700 via-gray-600 to-gray-500"
           }
-          hover:bg-gray-400 active:bg-gray-300
+          hover:bg-none active:bg-none hover:bg-gray-500 active:bg-gray-400
           cursor-pointer
         `}
         onClick={() => {
