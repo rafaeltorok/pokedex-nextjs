@@ -2,8 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+
+interface MenuOption {
+  name: string;
+  link: string;
+}
 
 export default function NavBar() {
+  // Mobile menu states
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Prevents background page scrolling while the Mobile menu is open
@@ -29,7 +36,9 @@ export default function NavBar() {
         overflow-auto
       "
     >
+      {/* Mobile version (Hamburger style menu) */}
       <section className="MOBILE-MENU flex lg:hidden w-full">
+        {/* Renders the 3 horizontal lines for the closed Mobile menu */}
         <div
           className="HAMBURGER-ICON space-y-2 p-1"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -39,7 +48,9 @@ export default function NavBar() {
           <span className="block h-0.5 w-8 bg-gray-500"></span>
         </div>
 
+        {/* Renders the options for the opened Mobile menu  */}
         <div className={mobileMenuOpen ? "showMenuNav" : "hideMenuNav"}>
+          {/* Renders the X button on the top right section of the viewport to close the menu */}
           <div
             className="CROSS-ICON absolute top-0 right-0 px-8 py-8"
             onClick={() => setMobileMenuOpen(false)}
@@ -58,6 +69,7 @@ export default function NavBar() {
             </svg>
           </div>
 
+          {/* Hamburger menu links */}
           <div
             className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] w-full space-y-1 text-2xl overflow-auto"
             onClick={() => setMobileMenuOpen(false)}
@@ -90,18 +102,61 @@ export default function NavBar() {
         </div>
       </section>
 
+      {/* Desktop version (Dropdown menus) */}
       <div className="DESKTOP-MENU hidden lg:flex items-center w-full">
         <div className="space-x-8">
           <Link href="/">Home</Link>
-          <Link href="/kanto">Gen I (Kanto)</Link>
-          <Link href="/johto">Gen II (Johto)</Link>
-          <Link href="/hoenn">Gen III (Hoenn)</Link>
-          <Link href="/sinnoh">Gen IV (Sinnoh)</Link>
-          <Link href="/unova">Gen V (Unova)</Link>
-          <Link href="/kalos">Gen VI (Kalos)</Link>
-          <Link href="/alola">Gen VII (Alola)</Link>
+
+          {/* 1st dropdown menu - Gens I to III (Kanto to Hoenn) */}
+          {renderDropdownMenu("Gens I-III", [
+            { name: "Gen I (Kanto)", link: "/kanto" },
+            { name: "Gen II (Johto)", link: "/johto" },
+            { name: "Gen III (Hoenn)", link: "/hoenn" },
+          ])}
+
+          {/* 2nd dropdown menu - Gens IV to VI (Sinnoh to Kalos) */}
+          {renderDropdownMenu("Gens IV-VI", [
+            { name: "Gen IV (Sinnoh)", link: "/sinnoh" },
+            { name: "Gen V (Unova)", link: "/unova" },
+            { name: "Gen VI (Kalos)", link: "/kalos" },
+          ])}
+
+          {/* 3rd dropdown menu - Gens VII to IX (Alola to Paldea) */}
+          {renderDropdownMenu("Gens VII-IX", [
+            { name: "Gen VII (Alola)", link: "/alola" },
+          ])}
         </div>
       </div>
     </nav>
+  );
+}
+
+// Render each dropdown menu for the top navigation bar on the Desktop version
+function renderDropdownMenu(label: string, options: MenuOption[]) {
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger asChild>
+        <button className="IconButton" aria-label="Customise options">
+          {label}
+        </button>
+      </DropdownMenu.Trigger>
+
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          className="DropdownMenuContent flex flex-col bg-gray-700 p-2 space-y-2 rounded-bl-xl rounded-br-xl"
+          sideOffset={5}
+        >
+          {options.map((option: MenuOption) => (
+            <DropdownMenu.Item
+              key={option.link}
+              className="DropdownMenuItem"
+              asChild
+            >
+              <Link href={option.link}>{option.name}</Link>
+            </DropdownMenu.Item>
+          ))}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }
