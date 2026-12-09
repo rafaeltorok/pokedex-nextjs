@@ -25,43 +25,155 @@ test.describe("testing the home page", () => {
     test("the navigation bar is visible", async ({ page }) => {
       // Assert the navigation links are visible
       await expect(page.getByRole("link", { name: /home/i })).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen i \(kanto\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen ii \(johto\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen iii \(hoenn\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen iv \(sinnoh\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen v \(unova\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen vi \(kalos\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen vii \(alola\)/i }),
-      ).toBeVisible();
+      await expect(page.getByText(/gens i-iii/i)).toBeVisible();
+      await expect(page.getByText(/gens iv-vi/i)).toBeVisible();
+      await expect(page.getByText(/gens vii-ix/i)).toBeVisible();
     });
 
-    test("the nav bar works", async ({ page }) => {
-      // Click on a nav bar link
-      await page.getByRole("link", { name: /gen i \(kanto\)/i }).click();
+    test("the nav bar dropdown menu works", async ({ page }) => {
+      // Open a dropdown menu
+      await page.getByText(/gens i-iii/i).click();
+
+      // Confirm the correct generations are being displayed
+      await expect(
+        page.getByRole("menuitem", { name: /gen i \(kanto\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen ii \(johto\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen iii \(hoenn\)/i }),
+      ).toBeVisible();
+
+      // Click anywhere on the page to close the menu
+      await page.locator("html").click();
+
+      // Confirm the options are not being displayed anymore
+      await expect(
+        page.getByRole("menuitem", { name: /gen i \(kanto\)/i }),
+      ).not.toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen ii \(johto\)/i }),
+      ).not.toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen iii \(hoenn\)/i }),
+      ).not.toBeVisible();
+    });
+
+    test("all of the available generations should be present within the dropdown menus", async ({
+      page,
+    }) => {
+      // Open the 1st dropdown menu
+      await page.getByText(/gens i-iii/i).click();
+
+      // Confirm the correct generations are being displayed
+      await expect(
+        page.getByRole("menuitem", { name: /gen i \(kanto\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen ii \(johto\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen iii \(hoenn\)/i }),
+      ).toBeVisible();
+
+      // Click anywhere on the page to close the menu
+      await page.locator("html").click();
+
+      // Open the 2nd dropdown menu
+      await page.getByText(/gens iv-vi/i).click();
+
+      // Confirm the correct generations are being displayed
+      await expect(
+        page.getByRole("menuitem", { name: /gen iv \(sinnoh\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen v \(unova\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen vi \(kalos\)/i }),
+      ).toBeVisible();
+
+      // Click anywhere on the page to close the menu
+      await page.locator("html").click();
+
+      // Open the 3rd dropdown menu
+      await page.getByText(/gens vii-ix/i).click();
+
+      // Confirm the correct generations are being displayed
+      await expect(
+        page.getByRole("menuitem", { name: /gen vii \(alola\)/i }),
+      ).toBeVisible();
+
+      // Click anywhere on the page to close the menu
+      await page.locator("html").click();
+    });
+
+    test("clicking on a dropdown menu option should navigate to the respective page", async ({
+      page,
+    }) => {
+      // Open a dropdown menu
+      await page.getByText(/gens i-iii/i).click();
+
+      // Click on an option
+      await page.getByRole("menuitem", { name: /gen i \(kanto\)/i }).click();
+
+      // Confirm the menu has been closed automatically
+      await expect(
+        page.getByRole("menuitem", { name: /gen i \(kanto\)/i }),
+      ).not.toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen ii \(johto\)/i }),
+      ).not.toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen iii \(hoenn\)/i }),
+      ).not.toBeVisible();
+
+      // Wait for the page to finish loading the content
+      await expect(
+        page.getByRole("heading", { name: /loading pokédex/i }),
+      ).not.toBeVisible();
 
       // Assert the URL matches the respective Pokémon generation selected
       await expect(page).toHaveURL(/kanto/);
 
       // Confirm the correct current page title is visible
       await expect(page).toHaveTitle(/kanto pokédex/i);
+    });
+
+    test("the Home link should return the user to the main page", async ({
+      page,
+    }) => {
+      // Open a dropdown menu
+      await page.getByText(/gens i-iii/i).click();
+
+      // Click on an option
+      await page.getByRole("menuitem", { name: /gen i \(kanto\)/i }).click();
+
+      // Confirm the menu has been closed automatically
+      await expect(
+        page.getByRole("menuitem", { name: /gen i \(kanto\)/i }),
+      ).not.toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen ii \(johto\)/i }),
+      ).not.toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen iii \(hoenn\)/i }),
+      ).not.toBeVisible();
+
+      // Wait for the page to finish loading the content
+      await expect(
+        page.getByRole("heading", { name: /loading pokédex/i }),
+      ).not.toBeVisible();
+
+      // Confirm the correct Pokédex page has been selected
+      await expect(page).toHaveURL(/kanto/);
+      await expect(page).toHaveTitle(/kanto pokédex/i);
 
       // Return to the main page
       await page.getByRole("link", { name: /home/i }).click();
 
-      // Assert the home page title is visible
+      // Assert it has successfully been returned to the main page
       await expect(page).toHaveTitle(/pokédex next/i);
     });
 
@@ -71,32 +183,19 @@ test.describe("testing the home page", () => {
       // Navigate to a Pokémon list page
       await page.goto("/kanto");
 
+      // Wait for the page to finish loading the content
+      await expect(
+        page.getByRole("heading", { name: /loading pokédex/i }),
+      ).not.toBeVisible();
+
       // Confirm the correct Pokémon list is being displayed
       await expect(page).toHaveTitle(/kanto pokédex/i);
 
-      // Assert the nav bar links are visible
+      // Assert the nav bar options are all visible
       await expect(page.getByRole("link", { name: /home/i })).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen i \(kanto\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen ii \(johto\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen iii \(hoenn\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen iv \(sinnoh\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen v \(unova\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen vi \(kalos\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen vii \(alola\)/i }),
-      ).toBeVisible();
+      await expect(page.getByText(/gens i-iii/i)).toBeVisible();
+      await expect(page.getByText(/gens iv-vi/i)).toBeVisible();
+      await expect(page.getByText(/gens vii-ix/i)).toBeVisible();
     });
 
     test("the nav bar should be visible on the Pokémon info pages", async ({
@@ -105,29 +204,11 @@ test.describe("testing the home page", () => {
       // Navigate to a Pokémon info page
       await navigateToPokémonPage(page, "1", "bulbasaur");
 
-      // Assert the nav bar links are visible
+      // Assert the nav bar options are all visible
       await expect(page.getByRole("link", { name: /home/i })).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen i \(kanto\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen ii \(johto\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen iii \(hoenn\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen iv \(sinnoh\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen v \(unova\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen vi \(kalos\)/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /gen vii \(alola\)/i }),
-      ).toBeVisible();
+      await expect(page.getByText(/gens i-iii/i)).toBeVisible();
+      await expect(page.getByText(/gens iv-vi/i)).toBeVisible();
+      await expect(page.getByText(/gens vii-ix/i)).toBeVisible();
     });
   });
 
