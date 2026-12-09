@@ -10,23 +10,39 @@ interface StatsProps {
 export default function Stats({ stats }: StatsProps) {
   return (
     <div className="flex lg:h-[435px] flex-col">
-      <p className="text-center text-xl text-bold bg-gray-800 p-2 my-auto lg:h-[60px] lg:pt-3">
+      <p className="text-center text-xl text-bold p-2 my-auto lg:h-[60px] lg:pt-3 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">
         Stats
       </p>
-      {stats.map((s) => (
+      {stats.map((s, index) => (
         <div
           key={s.stat.name}
           className="flex text-center lg:h-[70px]"
           aria-label="Stat row"
         >
           <p
-            className="w-1/2 text-left border-1 border-gray-500 p-2 bg-gray-600"
+            className={`
+              w-1/2 text-left 
+              border-1 border-gray-500
+              p-2
+              ${index % 2 === 0 ? 
+                "bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800" :
+                "bg-gradient-to-r from-gray-500 via-gray-600 to-gray-700"
+              }
+            `}
             aria-label="Stat name"
           >
             {capitalize(s.stat.name)}
           </p>
           <p
-            className="w-1/2 border-1 border-gray-500 p-2 bg-gray-800"
+            className={`
+              w-1/2
+              border-1 border-gray-500
+              p-2
+              ${index % 2 === 0 ? 
+                "bg-gradient-to-r from-gray-800 via-gray-700 to-gray-600" :
+                "bg-gradient-to-r from-gray-700 via-gray-600 to-gray-500"
+              }
+            `}
             aria-label="Stat value"
           >
             {s.base_stat}
@@ -35,13 +51,13 @@ export default function Stats({ stats }: StatsProps) {
       ))}
       <div className="flex text-center" aria-label="Stat row">
         <p
-          className="w-1/2 text-left border-1 border-gray-500 p-2 bg-gray-600"
+          className="w-1/2 text-left border-1 border-gray-500 p-2 bg-gradient-to-b from-gray-800 via-gray-700 to-gray-600"
           aria-label="Stat name"
         >
           Total
         </p>
         <p
-          className="w-1/2 border-1 border-gray-500 p-2 bg-gray-800"
+          className="w-1/2 border-1 border-gray-500 p-2 bg-gradient-to-b from-gray-800 via-gray-700 to-gray-600"
           aria-label="Stat value"
         >
           {stats.reduce(calculateTotalStats, 0)}

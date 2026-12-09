@@ -19,7 +19,7 @@ export default function Abilities({
 }: AbilitiesProps) {
   return (
     <div className="w-full">
-      <p className="text-center text-xl text-bold bg-gray-800 p-2">Abilities</p>
+      <p className="text-center text-xl text-bold bg-gray-800 p-2 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">Abilities</p>
       <div className="flex flex-col">
         {normalAbility.name && (
           <AbilityRow

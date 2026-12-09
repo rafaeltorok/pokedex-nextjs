@@ -34,7 +34,7 @@ export default function Evolution({
 
   return (
     <div className="w-full">
-      <p className="text-center text-xl text-bold bg-gray-800 p-2">Evolution</p>
+      <p className="text-center text-xl text-bold bg-gray-800 p-2 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">Evolution</p>
 
       {doesNotEvolveAtAll ? (
         <div
