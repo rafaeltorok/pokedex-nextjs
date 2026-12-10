@@ -14,6 +14,9 @@ interface TitleProps {
 
 export default function Title({ id, name, spriteIcon }: TitleProps) {
   const [isIconLoading, setIsIconLoading] = useState(true);
+  const [iconSrc, setIconSrc] = useState(
+    spriteIcon || "/placeholder.png"
+  );
 
   return (
     <div
@@ -41,18 +44,22 @@ export default function Title({ id, name, spriteIcon }: TitleProps) {
               absolute
               animate-pulse
               w-[50px] h-[50px]
-              gray-600 dark:bg-gray-900
+              bg-gray-600 dark:bg-gray-900
               rounded-xl
             "
           />
         )}
         <Image
-          src={spriteIcon || ""}
+          src={iconSrc}
           width={50}
           height={50}
           alt="Pokémon sprite icon"
           onLoad={() => setIsIconLoading(false)}
-          className="absolute"
+          onError={() => {
+            setIconSrc("/placeholder.png");
+            setIsIconLoading(false);
+          }}
+          className="absolute w-[50px] h-[50px] object-fill"
         />
       </span>
     </div>
