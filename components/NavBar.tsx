@@ -98,6 +98,12 @@ export default function NavBar() {
             <Link className="w-full text-center p-5" href="/alola">
               Gen VII (Alola)
             </Link>
+            <Link className="w-full text-center p-5" href="/galar">
+              Gen VIII (Galar)
+            </Link>
+            <Link className="w-full text-center p-5" href="/paldea">
+              Gen IX (Paldea)
+            </Link>
           </div>
         </div>
       </section>
@@ -124,6 +130,8 @@ export default function NavBar() {
           {/* 3rd dropdown menu - Gens VII to IX (Alola to Paldea) */}
           {renderDropdownMenu("Gens VII-IX", [
             { name: "Gen VII (Alola)", link: "/alola" },
+            { name: "Gen VIII (Galar)", link: "/galar" },
+            { name: "Gen IX (Paldea)", link: "/paldea" },
           ])}
         </div>
       </div>
