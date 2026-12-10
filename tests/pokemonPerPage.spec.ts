@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
-import navigateToPokedexPage from "./test-utils/navigateToPokédexPage";
 
+// Utils
+import navigateToPokedexPage from "./test-utils/navigateToPokédexPage";
+import searchForTerm from "./test-utils/searchForTerm";
+
+// Tests
 test.describe("testing the Pokémon per page selector", () => {
   test("the selector is visible within all the Pokédex pages", async ({
     page,
@@ -43,6 +47,18 @@ test.describe("testing the Pokémon per page selector", () => {
 
     // Navigate to the Gen VII (Alola) page
     await navigateToPokedexPage("alola", page);
+
+    // Assert the selector is present within the page
+    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+
+    // Navigate to the Gen VIII (Galar) page
+    await navigateToPokedexPage("galar", page);
+
+    // Assert the selector is present within the page
+    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+
+    // Navigate to the Gen IX (Paldea) page
+    await navigateToPokedexPage("paldea", page);
 
     // Assert the selector is present within the page
     await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
@@ -123,9 +139,21 @@ test.describe("testing the Pokémon per page selector", () => {
       const option = "4";
 
       // Type on the search bar
-      await page
-        .getByRole("searchbox", { name: "Search bar", exact: true })
-        .fill("a");
+      await searchForTerm(page, "cha");
+
+      // Get all Pokémon entries being displayed
+      let results = page.getByRole("link", {
+        name: "Pokémon list entry",
+        exact: true,
+      });
+
+      // Confirm the results have been filtered
+      await expect(results.nth(0)).toHaveText(/charmander/i);
+      await expect(results.nth(1)).toHaveText(/charmeleon/i);
+      await expect(results.nth(2)).toHaveText(/charizard/i);
+      await expect(results.nth(3)).toHaveText(/machamp/i);
+      await expect(results.nth(4)).toHaveText(/hitmonchan/i);
+      await expect(results.nth(5)).toHaveText(/chansey/i);
 
       // Select a value
       await page.getByLabel(/pokémon per page/i).selectOption(option);
@@ -133,8 +161,8 @@ test.describe("testing the Pokémon per page selector", () => {
       // Assert the selector has the correct selected value
       await expect(page.getByLabel(/pokémon per page/i)).toHaveValue(option);
 
-      // Get all Pokémon entries being displayed
-      const results = page.getByRole("link", {
+      // Get the current entries being displayed
+      results = page.getByRole("link", {
         name: "Pokémon list entry",
         exact: true,
       });
