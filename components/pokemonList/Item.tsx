@@ -20,7 +20,7 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
   const [isIconLoading, setIsIconLoading] = useState(true);
 
   return (
-    <>
+    <div className="relative">
       {/* Clickable Pokédex list item */}
       <Link
         href={`/${regionName}/${pokemon.name}`}
@@ -35,7 +35,7 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
         "
       >
         {/* Wrapper for the thumbnail picture */}
-        <div className="h-5/7 relative w-full">
+        <div className="min-h-4/7 max-h-5/7 relative w-full">
           {isIconLoading && (
             // Display a placeholder skeleton while the icon is loading
             <div
@@ -67,9 +67,11 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
         {/* Pokémon name */}
         <li
           className="
-            h-2/7 w-full
+            absolute bottom-0
+            overflow-hidden
+            min-h-2/7 max-h-3/7 w-full
             bg-black/35
-            text-xl overflow-hidden
+            text-xl
             rounded-b-xl
             [-webkit-text-stroke:0.1px_rgb(0_0_0_/_50%)]
           "
@@ -77,6 +79,6 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
           {capitalize(pokemon.name)}
         </li>
       </Link>
-    </>
+    </div>
   );
 }
