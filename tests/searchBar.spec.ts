@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
+
+// Utils
 import navigateToPokedexPage from "./test-utils/navigateToPokédexPage";
+import searchForTerm from "./test-utils/searchForTerm";
 
 // Tests
 test.describe("testing the Search bar component", () => {
@@ -61,6 +64,22 @@ test.describe("testing the Search bar component", () => {
     await expect(
       page.getByRole("searchbox", { name: "Search bar", exact: true }),
     ).toBeVisible();
+
+    // Navigate to the Gen VIII (Galar) Pokédex page
+    await navigateToPokedexPage("galar", page);
+
+    // Assert the search bar is visible
+    await expect(
+      page.getByRole("searchbox", { name: "Search bar", exact: true }),
+    ).toBeVisible();
+
+    // Navigate to the Gen IX (Paldea) Pokédex page
+    await navigateToPokedexPage("paldea", page);
+
+    // Assert the search bar is visible
+    await expect(
+      page.getByRole("searchbox", { name: "Search bar", exact: true }),
+    ).toBeVisible();
   });
 
   test("the search bar can be typed on", async ({ page }) => {
@@ -68,29 +87,24 @@ test.describe("testing the Search bar component", () => {
     await navigateToPokedexPage("kanto", page);
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("pikachu");
-
-    // Confirm the search term is present within the search field
-    await expect(page.getByRole("searchbox")).toHaveValue("pikachu");
+    await searchForTerm(page, "pikachu");
   });
 
   test("the search input should be placed within the URL params", async ({
     page,
   }) => {
+    const searchTerm = "pikachu";
+
     // Navigate to a Pokédex page
     await navigateToPokedexPage("kanto", page);
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("pikachu");
+    await searchForTerm(page, searchTerm);
 
     // Assert the correct query param is present
     await expect(page).toHaveURL((url) => {
       const params = url.searchParams;
-      return params.has("query") && params.get("query") === "pikachu";
+      return params.has("query") && params.get("query") === searchTerm;
     });
   });
 
@@ -101,9 +115,7 @@ test.describe("testing the Search bar component", () => {
     await navigateToPokedexPage("kanto", page);
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("saur");
+    await searchForTerm(page, "saur");
 
     // Assert only the filtered results are being displayed
     const results = page.getByRole("link", {
@@ -127,9 +139,7 @@ test.describe("testing the Search bar component", () => {
     await navigateToPokedexPage("kanto", page);
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("missigno");
+    await searchForTerm(page, "missigno");
 
     // Confirm no Pokémon entries are available
     await expect(
@@ -147,9 +157,7 @@ test.describe("testing the Search bar component", () => {
     await navigateToPokedexPage("kanto", page);
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("PIKACHU");
+    await searchForTerm(page, "PIKACHU");
 
     // Assert only the filtered results are being displayed
     const results = page.getByRole("link", {
@@ -169,9 +177,7 @@ test.describe("testing the Search bar component", () => {
     await navigateToPokedexPage("kanto", page);
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("   pikachu");
+    await searchForTerm(page, "   pikachu");
 
     // Assert only the filtered results are being displayed
     const results = page.getByRole("link", {
@@ -203,9 +209,7 @@ test.describe("testing the Search bar component", () => {
     ).toBeVisible();
 
     // Type on the search bar
-    await page
-      .getByRole("searchbox", { name: "Search bar", exact: true })
-      .fill("a");
+    await searchForTerm(page, "a");
 
     // Assert the first page is the one currently selected
     await expect(page).toHaveURL((url) => {
@@ -213,6 +217,7 @@ test.describe("testing the Search bar component", () => {
       return params.has("page") && params.get("page") === "1";
     });
 
+    // Assert a Pokémon from the first page is visible
     await expect(
       page
         .getByRole("link", { name: "Pokémon list entry", exact: true })

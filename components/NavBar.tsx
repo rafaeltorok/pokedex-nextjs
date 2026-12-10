@@ -98,6 +98,12 @@ export default function NavBar() {
             <Link className="w-full text-center p-5" href="/alola">
               Gen VII (Alola)
             </Link>
+            <Link className="w-full text-center p-5" href="/galar">
+              Gen VIII (Galar)
+            </Link>
+            <Link className="w-full text-center p-5" href="/paldea">
+              Gen IX (Paldea)
+            </Link>
           </div>
         </div>
       </section>
@@ -105,7 +111,9 @@ export default function NavBar() {
       {/* Desktop version (Dropdown menus) */}
       <div className="DESKTOP-MENU hidden lg:flex items-center w-full">
         <div className="space-x-5">
-          <Link href="/" className="cursor-pointer hover:bg-gray-500 p-2">Home</Link>
+          <Link href="/" className="cursor-pointer hover:bg-gray-500 p-2">
+            Home
+          </Link>
 
           {/* 1st dropdown menu - Gens I to III (Kanto to Hoenn) */}
           {renderDropdownMenu("Gens I-III", [
@@ -124,6 +132,8 @@ export default function NavBar() {
           {/* 3rd dropdown menu - Gens VII to IX (Alola to Paldea) */}
           {renderDropdownMenu("Gens VII-IX", [
             { name: "Gen VII (Alola)", link: "/alola" },
+            { name: "Gen VIII (Galar)", link: "/galar" },
+            { name: "Gen IX (Paldea)", link: "/paldea" },
           ])}
         </div>
       </div>
@@ -136,7 +146,10 @@ function renderDropdownMenu(label: string, options: MenuOption[]) {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="IconButton cursor-pointer hover:bg-gray-500 p-2" aria-label="Customise options">
+        <button
+          className="IconButton cursor-pointer hover:bg-gray-500 p-2"
+          aria-label="Customise options"
+        >
           {label}
         </button>
       </DropdownMenu.Trigger>

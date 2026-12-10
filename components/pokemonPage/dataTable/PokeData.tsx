@@ -176,7 +176,7 @@ export default function PokeData({
             name={pokemonData.name}
             spriteIcon={
               pokemonData.sprites.versions?.[generationIcons]?.icons
-                .front_default || ""
+                ?.front_default || ""
             }
           />
 

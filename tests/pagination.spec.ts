@@ -58,6 +58,18 @@ test.describe("testing the page controls", () => {
 
     // Confirm the page controls are present
     await assertPaginationControls(page);
+
+    // Navigate to the Gen VIII (Galar) page
+    await navigateToPokedexPage("galar", page);
+
+    // Confirm the page controls are present
+    await assertPaginationControls(page);
+
+    // Navigate to the Gen IX (Paldea) page
+    await navigateToPokedexPage("paldea", page);
+
+    // Confirm the page controls are present
+    await assertPaginationControls(page);
   });
 
   test("an invalid page number on the URL params should be changed to 1", async ({
