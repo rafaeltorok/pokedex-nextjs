@@ -1,116 +1,59 @@
 import { test, expect } from "@playwright/test";
+import assertStartersPokedex from "./test-utils/assertStartersPokedex";
 
 test.describe("testing the Pokédex pages", () => {
   test("the Kanto Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/kanto");
-
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/kanto");
-    await expect(page.getByText(/kanto pokédex/i)).toBeVisible();
-
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/bulbasaur/i)).toBeVisible();
-    await expect(page.getByText(/charmander/i)).toBeVisible();
-    await expect(page.getByText(/squirtle/i)).toBeVisible();
+    await assertStartersPokedex(page, "/kanto", "kanto pokédex", ["bulbasaur", "charmander", "squirtle"]);
   });
 
   test("the Johto Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/johto");
-
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/johto");
-    await expect(page.getByText(/johto pokédex/i)).toBeVisible();
-
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/chikorita/i)).toBeVisible();
-    await expect(page.getByText(/cyndaquil/i)).toBeVisible();
-    await expect(page.getByText(/totodile/i)).toBeVisible();
+    await assertStartersPokedex(page, "/johto", "johto pokédex", ["chikorita", "cyndaquil", "totodile"]);
   });
 
   test("the Hoenn Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/hoenn");
-
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/hoenn");
-    await expect(page.getByText(/hoenn pokédex/i)).toBeVisible();
-
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/treecko/i)).toBeVisible();
-    await expect(page.getByText(/torchic/i)).toBeVisible();
-    await expect(page.getByText(/mudkip/i)).toBeVisible();
+    await assertStartersPokedex(page, "/hoenn", "hoenn pokédex", ["treecko", "torchic", "mudkip"]);
   });
 
   test("the Sinnoh Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/sinnoh");
-
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/sinnoh");
-    await expect(page.getByText(/sinnoh pokédex/i)).toBeVisible();
-
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/turtwig/i)).toBeVisible();
-    await expect(page.getByText(/chimchar/i)).toBeVisible();
-    await expect(page.getByText(/piplup/i)).toBeVisible();
+    await assertStartersPokedex(page, "/sinnoh", "sinnoh pokédex", ["turtwig", "chimchar", "piplup"]);
   });
 
   test("the Unova Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/unova");
-
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/unova");
-    await expect(page.getByText(/unova pokédex/i)).toBeVisible();
-
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/snivy/i)).toBeVisible();
-    await expect(page.getByText(/tepig/i)).toBeVisible();
-    await expect(page.getByText(/oshawott/i)).toBeVisible();
+    await assertStartersPokedex(page, "/unova", "unova pokédex", ["snivy", "tepig", "oshawott"]);
   });
 
   test("the Kalos Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/kalos");
-
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/kalos");
-    await expect(page.getByText(/kalos pokédex/i)).toBeVisible();
-
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/chespin/i)).toBeVisible();
-    await expect(page.getByText(/fennekin/i)).toBeVisible();
-    await expect(page.getByText(/froakie/i)).toBeVisible();
+    await assertStartersPokedex(page, "/kalos", "kalos pokédex", ["chespin", "fennekin", "froakie"]);
   });
 
   test("the Alola Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    // Navigate to a Pokédex page
-    await page.goto("/alola");
+    await assertStartersPokedex(page, "/alola", "alola pokédex", ["rowlet", "litten", "popplio"]);
+  });
 
-    // Confirm it is the correct one
-    await expect(page).toHaveURL("/alola");
-    await expect(page.getByText(/alola pokédex/i)).toBeVisible();
+  test("the Galar Pokédex page should display the correct Pokémon", async ({
+    page,
+  }) => {
+    await assertStartersPokedex(page, "/galar", "galar pokédex", ["grookey", "scorbunny", "sobble"]);
+  });
 
-    // Assert the Pokémon from the current generation are the ones being displayed
-    await expect(page.getByText(/rowlet/i)).toBeVisible();
-    await expect(page.getByText(/litten/i)).toBeVisible();
-    await expect(page.getByText(/popplio/i)).toBeVisible();
+  test("the Paldea Pokédex page should display the correct Pokémon", async ({
+    page,
+  }) => {
+    await assertStartersPokedex(page, "/paldea", "paldea pokédex", ["sprigatito", "fuecoco", "quaxly"]);
   });
 
   test("a Pokémon entry can be clicked on", async ({ page }) => {

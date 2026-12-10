@@ -104,9 +104,12 @@ test.describe("testing the home page", () => {
       await expect(
         page.getByRole("menuitem", { name: /gen vii \(alola\)/i }),
       ).toBeVisible();
-
-      // Click anywhere on the page to close the menu
-      await page.locator("html").click();
+      await expect(
+        page.getByRole("menuitem", { name: /gen viii \(galar\)/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /gen ix \(paldea\)/i }),
+      ).toBeVisible();
     });
 
     test("clicking on a dropdown menu option should navigate to the respective page", async ({
