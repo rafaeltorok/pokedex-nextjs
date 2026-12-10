@@ -5,55 +5,91 @@ test.describe("testing the Pokédex pages", () => {
   test("the Kanto Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/kanto", "kanto pokédex", ["bulbasaur", "charmander", "squirtle"]);
+    await assertStartersPokedex(page, "/kanto", "kanto pokédex", [
+      "bulbasaur",
+      "charmander",
+      "squirtle",
+    ]);
   });
 
   test("the Johto Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/johto", "johto pokédex", ["chikorita", "cyndaquil", "totodile"]);
+    await assertStartersPokedex(page, "/johto", "johto pokédex", [
+      "chikorita",
+      "cyndaquil",
+      "totodile",
+    ]);
   });
 
   test("the Hoenn Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/hoenn", "hoenn pokédex", ["treecko", "torchic", "mudkip"]);
+    await assertStartersPokedex(page, "/hoenn", "hoenn pokédex", [
+      "treecko",
+      "torchic",
+      "mudkip",
+    ]);
   });
 
   test("the Sinnoh Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/sinnoh", "sinnoh pokédex", ["turtwig", "chimchar", "piplup"]);
+    await assertStartersPokedex(page, "/sinnoh", "sinnoh pokédex", [
+      "turtwig",
+      "chimchar",
+      "piplup",
+    ]);
   });
 
   test("the Unova Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/unova", "unova pokédex", ["snivy", "tepig", "oshawott"]);
+    await assertStartersPokedex(page, "/unova", "unova pokédex", [
+      "snivy",
+      "tepig",
+      "oshawott",
+    ]);
   });
 
   test("the Kalos Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/kalos", "kalos pokédex", ["chespin", "fennekin", "froakie"]);
+    await assertStartersPokedex(page, "/kalos", "kalos pokédex", [
+      "chespin",
+      "fennekin",
+      "froakie",
+    ]);
   });
 
   test("the Alola Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/alola", "alola pokédex", ["rowlet", "litten", "popplio"]);
+    await assertStartersPokedex(page, "/alola", "alola pokédex", [
+      "rowlet",
+      "litten",
+      "popplio",
+    ]);
   });
 
   test("the Galar Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/galar", "galar pokédex", ["grookey", "scorbunny", "sobble"]);
+    await assertStartersPokedex(page, "/galar", "galar pokédex", [
+      "grookey",
+      "scorbunny",
+      "sobble",
+    ]);
   });
 
   test("the Paldea Pokédex page should display the correct Pokémon", async ({
     page,
   }) => {
-    await assertStartersPokedex(page, "/paldea", "paldea pokédex", ["sprigatito", "fuecoco", "quaxly"]);
+    await assertStartersPokedex(page, "/paldea", "paldea pokédex", [
+      "sprigatito",
+      "fuecoco",
+      "quaxly",
+    ]);
   });
 
   test("a Pokémon entry can be clicked on", async ({ page }) => {

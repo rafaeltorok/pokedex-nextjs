@@ -14,9 +14,7 @@ interface TitleProps {
 
 export default function Title({ id, name, spriteIcon }: TitleProps) {
   const [isIconLoading, setIsIconLoading] = useState(true);
-  const [iconSrc, setIconSrc] = useState(
-    spriteIcon || "/placeholder.png"
-  );
+  const [iconSrc, setIconSrc] = useState(spriteIcon || "/placeholder.png");
 
   return (
     <div

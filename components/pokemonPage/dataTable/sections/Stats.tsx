@@ -24,9 +24,10 @@ export default function Stats({ stats }: StatsProps) {
               w-1/2 text-left 
               border-1 border-gray-500
               p-2
-              ${index % 2 === 0 ? 
-                "bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800" :
-                "bg-gradient-to-r from-gray-500 via-gray-600 to-gray-700"
+              ${
+                index % 2 === 0
+                  ? "bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800"
+                  : "bg-gradient-to-r from-gray-500 via-gray-600 to-gray-700"
               }
             `}
             aria-label="Stat name"
@@ -38,9 +39,10 @@ export default function Stats({ stats }: StatsProps) {
               w-1/2
               border-1 border-gray-500
               p-2
-              ${index % 2 === 0 ? 
-                "bg-gradient-to-r from-gray-800 via-gray-700 to-gray-600" :
-                "bg-gradient-to-r from-gray-700 via-gray-600 to-gray-500"
+              ${
+                index % 2 === 0
+                  ? "bg-gradient-to-r from-gray-800 via-gray-700 to-gray-600"
+                  : "bg-gradient-to-r from-gray-700 via-gray-600 to-gray-500"
               }
             `}
             aria-label="Stat value"

@@ -178,7 +178,7 @@ test.describe("testing the Search bar component", () => {
 
     // Type on the search bar
     await searchForTerm(page, "   pikachu");
-    
+
     // Assert only the filtered results are being displayed
     const results = page.getByRole("link", {
       name: "Pokémon list entry",

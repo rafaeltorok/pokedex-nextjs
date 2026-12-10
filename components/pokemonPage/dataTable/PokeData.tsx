@@ -174,7 +174,10 @@ export default function PokeData({
           <Title
             id={pokemonData.id}
             name={pokemonData.name}
-            spriteIcon={pokemonData.sprites.versions?.[generationIcons]?.icons?.front_default || ""}
+            spriteIcon={
+              pokemonData.sprites.versions?.[generationIcons]?.icons
+                ?.front_default || ""
+            }
           />
 
           {/* Sprite section */}
