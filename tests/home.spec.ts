@@ -222,6 +222,11 @@ test.describe("testing the home page", () => {
         page.getByText(/developed by rafael g. torok/i),
       ).toBeVisible();
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
+      await expect(
+        page.getByText(
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i
+        ),
+      ).toBeVisible();
     });
 
     test("the footer should be visible on the Pokémon list pages", async ({
@@ -238,6 +243,11 @@ test.describe("testing the home page", () => {
         page.getByText(/developed by rafael g. torok/i),
       ).toBeVisible();
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
+      await expect(
+        page.getByText(
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i
+        ),
+      ).toBeVisible();
     });
 
     test("the footer should be visible on the Pokémon info pages", async ({
@@ -251,6 +261,11 @@ test.describe("testing the home page", () => {
         page.getByText(/developed by rafael g. torok/i),
       ).toBeVisible();
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
+      await expect(
+        page.getByText(
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i
+        ),
+      ).toBeVisible();
     });
   });
 });
