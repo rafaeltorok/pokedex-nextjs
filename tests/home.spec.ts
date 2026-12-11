@@ -205,7 +205,7 @@ test.describe("testing the home page", () => {
       page,
     }) => {
       // Navigate to a Pokémon info page
-      await navigateToPokémonPage(page, "1", "bulbasaur");
+      await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
 
       // Assert the nav bar options are all visible
       await expect(page.getByRole("link", { name: /home/i })).toBeVisible();
@@ -222,6 +222,11 @@ test.describe("testing the home page", () => {
         page.getByText(/developed by rafael g. torok/i),
       ).toBeVisible();
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
+      await expect(
+        page.getByText(
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i,
+        ),
+      ).toBeVisible();
     });
 
     test("the footer should be visible on the Pokémon list pages", async ({
@@ -238,19 +243,29 @@ test.describe("testing the home page", () => {
         page.getByText(/developed by rafael g. torok/i),
       ).toBeVisible();
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
+      await expect(
+        page.getByText(
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i,
+        ),
+      ).toBeVisible();
     });
 
     test("the footer should be visible on the Pokémon info pages", async ({
       page,
     }) => {
       // Navigate to a Pokémon info page
-      await navigateToPokémonPage(page, "1", "bulbasaur");
+      await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
 
       // Assert the footer text content is visible
       await expect(
         page.getByText(/developed by rafael g. torok/i),
       ).toBeVisible();
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
+      await expect(
+        page.getByText(
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i,
+        ),
+      ).toBeVisible();
     });
   });
 });

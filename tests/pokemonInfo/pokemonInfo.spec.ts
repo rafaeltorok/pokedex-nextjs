@@ -4,7 +4,7 @@ import { navigateToPokémonPage } from "../test-utils/navigateToPokemonPage";
 test.describe("testing the Pokémon info page", () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to a Pokémon page
-    await navigateToPokémonPage(page, "1", "bulbasaur");
+    await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
   });
 
   test("the Pokémon info sections should be displayed", async ({ page }) => {

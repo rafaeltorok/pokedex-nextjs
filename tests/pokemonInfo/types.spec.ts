@@ -4,7 +4,7 @@ import { navigateToPokémonPage } from "../test-utils/navigateToPokemonPage";
 test.describe("the Pokémon types", () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to a Pokémon page
-    await navigateToPokémonPage(page, "1", "bulbasaur");
+    await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
   });
 
   test("both types should be present", async ({ page }) => {

@@ -4,7 +4,7 @@ import { navigateToPokémonPage } from "../test-utils/navigateToPokemonPage";
 test.describe("the Pokémon abilities", () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to a Pokémon page
-    await navigateToPokémonPage(page, "1", "bulbasaur");
+    await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
   });
 
   test("each ability should be displayed correctly", async ({ page }) => {
@@ -108,7 +108,7 @@ test.describe("the Pokémon abilities", () => {
     page,
   }) => {
     // Navigate to Pokémon info page that only has the normal ability
-    await navigateToPokémonPage(page, "151", "mew");
+    await navigateToPokémonPage(page, "kanto", "151", "mew");
 
     // Get the ability rows
     const abilityRows = page.locator("div[aria-label='Ability row']");
