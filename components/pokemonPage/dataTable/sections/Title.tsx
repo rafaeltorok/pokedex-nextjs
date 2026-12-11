@@ -25,13 +25,16 @@ export default function Title({ id, name, spriteIcon }: TitleProps) {
         [-webkit-text-stroke:0.1px_rgb(0_0_0_/_50%)]
         bg-black
         py-4 px-1
+        max-w-[300px]
+        sm:max-w-[240px] sm:max-h-[100px]
+        lg:max-w-[400px] sm:max-h-[100px]
       "
     >
       {/* ID number */}
       <span className="w-2/8 text-xl">{`# ${String(id)}`}</span>
 
       {/* Pokémon name */}
-      <span className="w-5/8 text-2xl">{capitalize(name)}</span>
+      <span className="w-5/8 text-2xl overflow-auto scrollbar-none">{capitalize(name)}</span>
 
       {/* Sprite icon */}
       <span className="w-1/8 w-[50px] h-[50px] relative">
