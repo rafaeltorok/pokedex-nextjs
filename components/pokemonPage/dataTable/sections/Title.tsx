@@ -19,15 +19,15 @@ export default function Title({ id, name, spriteIcon }: TitleProps) {
   return (
     <div
       className="
-        flex
+        flex overflow-auto
         items-center
         text-center font-bold
         [-webkit-text-stroke:0.1px_rgb(0_0_0_/_50%)]
         bg-black
         py-4 px-1
         max-w-[300px]
-        sm:max-w-[240px] sm:max-h-[100px]
-        lg:max-w-[400px] sm:max-h-[100px]
+        sm:max-w-[245px] sm:max-h-[90px]
+        lg:max-w-[400px] lg:max-h-[100px]
       "
     >
       {/* ID number */}

@@ -9,8 +9,8 @@ interface StatsProps {
 
 export default function Stats({ stats }: StatsProps) {
   return (
-    <div className="flex max-h-full flex-col">
-      <p className="text-center text-xl text-bold p-2 my-auto lg:h-[60px] lg:pt-3 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">
+    <div className="max-h-[500px] sm:w-1/2 sm:flex sm:flex-col sm:m-2 sm:ml-0.75 sm:mb-0.75">
+      <p className="text-center text-xl text-bold p-2 lg:h-[60px] lg:pt-3 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">
         Stats
       </p>
       {stats.map((s, index) => (
@@ -51,7 +51,7 @@ export default function Stats({ stats }: StatsProps) {
           </p>
         </div>
       ))}
-      <div className="flex text-center lg:h-[60px]" aria-label="Stat row">
+      <div className="flex text-center sm:h-[50px] lg:h-[60px]" aria-label="Stat row">
         <p
           className="w-1/2 text-left border-1 border-gray-500 p-2 bg-gradient-to-b from-gray-800 via-gray-700 to-gray-600"
           aria-label="Stat name"
