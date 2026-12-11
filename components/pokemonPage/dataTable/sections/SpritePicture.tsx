@@ -15,22 +15,34 @@ export default function SpritePicture({ url }: { url: string | null }) {
         sm:flex-1
       "
     >
-      {isSpriteLoading && (
-        <p className="absolute inset-0 flex items-center justify-center bg-gray-900">
-          Loading sprite...
-        </p>
-      )}
+      {!url ? (
+        <Image
+          src={"/no-sprite-placeholder.png"}
+          width={300}
+          height={300}
+          alt="Pokémon picture"
+          className="mx-auto my-auto p-2"
+        />
+      ) : (
+        <>
+          {isSpriteLoading && (
+            <p className="absolute inset-0 flex items-center justify-center bg-gray-900">
+              Loading sprite...
+            </p>
+          )}
 
-      <Image
-        loading="eager"
-        src={url || ""}
-        width={300}
-        height={300}
-        alt="Pokémon picture"
-        onLoad={() => setIsSpriteLoading(false)}
-        onError={() => setIsSpriteLoading(false)}
-        className="mx-auto my-auto p-2"
-      />
+          <Image
+            loading="eager"
+            src={url || ""}
+            width={300}
+            height={300}
+            alt="Pokémon picture"
+            onLoad={() => setIsSpriteLoading(false)}
+            onError={() => setIsSpriteLoading(false)}
+            className="mx-auto my-auto p-2"
+          />
+        </>
+      )}
     </div>
   );
 }
