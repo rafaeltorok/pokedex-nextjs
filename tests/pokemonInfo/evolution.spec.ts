@@ -48,7 +48,12 @@ test.describe("the Pokémon evolution chain", () => {
     page,
   }) => {
     // Navigate to a Pokémon that does not have an evolution chain available
-    await navigateToPokémonPage(page, "paldea", "925", "maushold-family-of-four");
+    await navigateToPokémonPage(
+      page,
+      "paldea",
+      "925",
+      "maushold-family-of-four",
+    );
 
     // Assert the message is present within the evolution section
     await expect(

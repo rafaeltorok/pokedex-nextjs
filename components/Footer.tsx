@@ -34,9 +34,7 @@ export default function Footer() {
       </div>
 
       <div className="w-full sm:w-1/3 text-center">
-        <p>
-          Pokémon and Pokémon character names are trademarks of Nintendo.
-        </p>
+        <p>Pokémon and Pokémon character names are trademarks of Nintendo.</p>
       </div>
     </footer>
   );

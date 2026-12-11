@@ -224,7 +224,7 @@ test.describe("testing the home page", () => {
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
       await expect(
         page.getByText(
-          /Pokémon and Pokémon character names are trademarks of Nintendo/i
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i,
         ),
       ).toBeVisible();
     });
@@ -245,7 +245,7 @@ test.describe("testing the home page", () => {
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
       await expect(
         page.getByText(
-          /Pokémon and Pokémon character names are trademarks of Nintendo/i
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i,
         ),
       ).toBeVisible();
     });
@@ -263,7 +263,7 @@ test.describe("testing the home page", () => {
       await expect(page.getByText(/powered by the poké api⇗/i)).toBeVisible();
       await expect(
         page.getByText(
-          /Pokémon and Pokémon character names are trademarks of Nintendo/i
+          /Pokémon and Pokémon character names are trademarks of Nintendo/i,
         ),
       ).toBeVisible();
     });

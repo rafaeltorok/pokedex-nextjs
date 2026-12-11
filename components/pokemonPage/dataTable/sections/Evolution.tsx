@@ -43,7 +43,7 @@ export default function Evolution({
         </div>
       </div>
     );
-  };
+  }
 
   // Isolate the previous and next evolutions of the Pokémon
   const { current, parent } = node;
