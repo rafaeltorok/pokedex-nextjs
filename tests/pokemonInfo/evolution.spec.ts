@@ -36,7 +36,7 @@ test.describe("the Pokémon evolution chain", () => {
     page,
   }) => {
     // Navigate to a Pokémon that does not evolve
-    await navigateToPokémonPage(page, "151", "mew");
+    await navigateToPokémonPage(page, "kanto", "151", "mew");
 
     // Assert the message is present within the evolution section
     await expect(
@@ -44,11 +44,23 @@ test.describe("the Pokémon evolution chain", () => {
     ).toHaveText(/does not evolve/i);
   });
 
+  test("a Pokémon with no evolution information should display a proper message", async ({
+    page,
+  }) => {
+    // Navigate to a Pokémon that does not have an evolution chain available
+    await navigateToPokémonPage(page, "paldea", "925", "maushold-family-of-four");
+
+    // Assert the message is present within the evolution section
+    await expect(
+      page.locator("div[aria-label='Evolution row']").nth(0),
+    ).toHaveText(/no information available/i);
+  });
+
   test("the first form of an evolution chain should display only the next evolution", async ({
     page,
   }) => {
     // Navigate to a Pokémon info page
-    await navigateToPokémonPage(page, "1", "bulbasaur");
+    await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
 
     // Assert it only contains the "To" row for the next evolution form
     const evolutionRows = page.locator("div[aria-label='Evolution row']");
@@ -62,7 +74,7 @@ test.describe("the Pokémon evolution chain", () => {
     page,
   }) => {
     // Navigate to a Pokémon info page
-    await navigateToPokémonPage(page, "2", "ivysaur");
+    await navigateToPokémonPage(page, "kanto", "2", "ivysaur");
 
     // Assert it contains both the "From" and "To" rows
     const evolutionRows = page.locator("div[aria-label='Evolution row']");
@@ -79,7 +91,7 @@ test.describe("the Pokémon evolution chain", () => {
     page,
   }) => {
     // Navigate to a Pokémon info page
-    await navigateToPokémonPage(page, "3", "venusaur");
+    await navigateToPokémonPage(page, "kanto", "3", "venusaur");
 
     // Assert it contains only the "From" row
     const evolutionRows = page.locator("div[aria-label='Evolution row']");
@@ -93,7 +105,7 @@ test.describe("the Pokémon evolution chain", () => {
     page,
   }) => {
     // Navigate to a Pokémon info page
-    await navigateToPokémonPage(page, "133", "eevee");
+    await navigateToPokémonPage(page, "kanto", "133", "eevee");
 
     // Assert it contains all of the available evolutions
     const evolutionRows = page.locator("div[aria-label='Evolution row']");
@@ -151,25 +163,25 @@ test.describe("the Pokémon evolution chain", () => {
 
   test("stone evolutions should be properly displayed", async ({ page }) => {
     // Testing a Moon stone evolution
-    await navigateToPokémonPage(page, "33", "nidorino");
+    await navigateToPokémonPage(page, "kanto", "33", "nidorino");
 
     // Confirm if all sections for the Moon stone evolution are correct
     await assertEvolutionRow(page, "to", "nidoking", "moon-stone", 1);
 
     // Testing a Fire stone evolution
-    await navigateToPokémonPage(page, "58", "growlithe");
+    await navigateToPokémonPage(page, "kanto", "58", "growlithe");
 
     // Confirm if all sections for the Fire stone evolution are correct
     await assertEvolutionRow(page, "to", "arcanine", "fire-stone", 0);
 
     // Testing a Water stone evolution
-    await navigateToPokémonPage(page, "120", "staryu");
+    await navigateToPokémonPage(page, "kanto", "120", "staryu");
 
     // Confirm if all sections for the Water stone evolution are correct
     await assertEvolutionRow(page, "to", "starmie", "water-stone", 0);
 
     // Testing a Leaf stone evolution
-    await navigateToPokémonPage(page, "44", "gloom");
+    await navigateToPokémonPage(page, "kanto", "44", "gloom");
 
     // Confirm if all sections for the Leaf stone evolution are correct
     await assertEvolutionRow(page, "to", "vileplume", "leaf-stone", 1);
@@ -177,7 +189,7 @@ test.describe("the Pokémon evolution chain", () => {
 
   test("trade evolutions should be properly displayed", async ({ page }) => {
     // Navigate to a Pokémon info page
-    await navigateToPokémonPage(page, "64", "kadabra");
+    await navigateToPokémonPage(page, "kanto", "64", "kadabra");
 
     // Confirm if all sections for the trade evolution are correct
     await assertEvolutionRow(page, "to", "alakazam", "trade", 1);
