@@ -3,11 +3,12 @@ import type { Page } from "@playwright/test";
 
 export async function navigateToPokémonPage(
   page: Page,
+  region: string,
   id: string,
   name: string,
 ) {
   // Navigate to the Pokémon page
-  await page.goto(`/kanto/${name.toLowerCase()}`);
+  await page.goto(`/${region}/${name.toLowerCase()}`);
 
   // Confirm it is the correct page
   await expect(page.getByText(`# ${id}`)).toBeVisible();

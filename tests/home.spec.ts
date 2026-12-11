@@ -205,7 +205,7 @@ test.describe("testing the home page", () => {
       page,
     }) => {
       // Navigate to a Pokémon info page
-      await navigateToPokémonPage(page, "1", "bulbasaur");
+      await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
 
       // Assert the nav bar options are all visible
       await expect(page.getByRole("link", { name: /home/i })).toBeVisible();
@@ -254,7 +254,7 @@ test.describe("testing the home page", () => {
       page,
     }) => {
       // Navigate to a Pokémon info page
-      await navigateToPokémonPage(page, "1", "bulbasaur");
+      await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
 
       // Assert the footer text content is visible
       await expect(

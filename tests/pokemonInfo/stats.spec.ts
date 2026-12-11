@@ -24,7 +24,7 @@ async function assertStatRow(name: string, value: string, page: Page) {
 test.describe("the Pokémon stats", () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to a Pokémon page
-    await navigateToPokémonPage(page, "1", "bulbasaur");
+    await navigateToPokémonPage(page, "kanto", "1", "bulbasaur");
   });
 
   test("each stat value should be displayed correctly", async ({ page }) => {
