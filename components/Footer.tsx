@@ -15,7 +15,7 @@ export default function Footer() {
         inset-x-0 bottom-0
       "
     >
-      <div className="w-full sm:w-1/2 text-center">
+      <div className="w-full sm:w-1/3 text-center">
         <p>
           Developed by Rafael G. Torok (2026).{" "}
           <Link target="_blank" href={"https://github.com/rafaeltorok"}>
@@ -24,12 +24,18 @@ export default function Footer() {
         </p>
       </div>
 
-      <div className="w-full sm:w-1/2 text-center">
+      <div className="w-full sm:w-1/3 text-center">
         <p>
           Powered by the{" "}
           <Link target="_blank" href={"https://pokeapi.co"}>
             Poké API⇗
           </Link>
+        </p>
+      </div>
+
+      <div className="w-full sm:w-1/3 text-center">
+        <p>
+          Pokémon and Pokémon character names are trademarks of Nintendo.
         </p>
       </div>
     </footer>
