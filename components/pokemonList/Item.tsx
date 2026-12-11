@@ -26,6 +26,7 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
         href={`/${regionName}/${pokemon.name}`}
         aria-label="Pokémon list entry"
         className="
+          relative overflow-hidden
           flex flex-col
           border-1 border-gray-500 rounded-xl
           bg-gray-900/75
@@ -42,8 +43,8 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
               className="
                 absolute
                 animate-pulse
-                w-full h-full
-                rounded-t-xl
+                w-full h-[150px]
+                rounded-t-xl rounded-b-xl
                 bg-gray-500 dark:bg-gray-800
               "
             />
@@ -65,7 +66,7 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
         </div>
 
         {/* Pokémon name */}
-        <li
+        <p
           className="
             absolute bottom-0
             overflow-hidden
@@ -77,7 +78,7 @@ export default function Item({ pokemon, regionName, id }: ItemProps) {
           "
         >
           {capitalize(pokemon.name)}
-        </li>
+        </p>
       </Link>
     </div>
   );
