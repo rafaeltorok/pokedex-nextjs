@@ -22,7 +22,28 @@ export default function Evolution({
     ? findEvolutionNode(evolutionChain.chain, currentName)
     : null;
 
-  if (!node) return null;
+  // Prevents throwing an error when there is no evolution information available
+  if (!node) {
+    return (
+      <div className="w-full">
+        <p className="text-center text-xl text-bold bg-gray-800 p-2 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">
+          Evolution
+        </p>
+        <div
+          aria-label="Evolution row"
+          className="
+            w-full
+            text-center
+            bg-gray-600
+            p-1
+            border-1 border-gray-500
+          "
+        >
+          No information available
+        </div>
+      </div>
+    );
+  };
 
   // Isolate the previous and next evolutions of the Pokémon
   const { current, parent } = node;
