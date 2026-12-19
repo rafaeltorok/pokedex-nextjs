@@ -69,13 +69,16 @@ export default function NavBar() {
             </svg>
           </div>
 
-          {/* Hamburger menu links */}
+          {/* Mobile menu links */}
           <div
             className="MENU-LINK-MOBILE-OPEN flex flex-col items-center justify-content min-h-[250px] max-h-[80%] space-y-1 text-2xl overflow-scroll scrollbar-thin"
             onClick={() => setMobileMenuOpen(false)}
           >
             <Link className="w-full text-center p-5" href="/">
               Home
+            </Link>
+            <Link className="w-full text-center p-5" href="/compare">
+              Compare
             </Link>
             <Link className="w-full text-center p-5" href="/kanto">
               Gen I (Kanto)
@@ -113,6 +116,9 @@ export default function NavBar() {
         <div className="space-x-5">
           <Link href="/" className="cursor-pointer hover:bg-gray-500 p-2">
             Home
+          </Link>
+          <Link href="/compare" className="cursor-pointer hover:bg-gray-500 p-2">
+            Compare
           </Link>
 
           {/* 1st dropdown menu - Gens I to III (Kanto to Hoenn) */}

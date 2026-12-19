@@ -11,6 +11,7 @@
     "e2e:ui": "npx playwright test --ui"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@radix-ui/react-dropdown-menu": "^2.2.4",
     "axios": "^1.20.0",
     "clsx": "^2.1.1",
