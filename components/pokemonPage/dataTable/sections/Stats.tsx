@@ -1,5 +1,8 @@
 import capitalize from "@/utils/capitalize";
 
+// Utils
+import calculateTotalStats from "@/utils/calculateTotalStats";
+
 // TypeScript types
 import type { PokemonStats } from "@/types/pokemon";
 
@@ -67,10 +70,4 @@ export default function Stats({ stats }: StatsProps) {
       </div>
     </div>
   );
-}
-
-// Helper function
-// Calculate the total sum of all base stats
-function calculateTotalStats(total: number, stat: { base_stat: number }) {
-  return total + stat.base_stat;
 }
