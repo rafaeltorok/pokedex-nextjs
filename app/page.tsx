@@ -27,6 +27,7 @@ export default function Home() {
             <li>Filter the Pokémon by name</li>
             <li>Click on each type to get info about its damage relations</li>
             <li>Click on each ability for a short description</li>
+            <li>Compare the Stats between two Pokémon</li>
           </ul>
         </div>
 
