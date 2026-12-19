@@ -18,7 +18,10 @@ export async function getPokemonList(
 }
 
 // Get a single Pokémon based on its ID value
-export async function getPokemon(url: string): Promise<Pokemon> {
+export async function getPokemon(url: string): Promise<Pokemon | null> {
+  // If no URL has been provided return null
+  if (!url) return null;
+
   const response = await axios.get(url);
   return response.data;
 }
