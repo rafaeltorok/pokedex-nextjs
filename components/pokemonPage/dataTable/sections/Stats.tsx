@@ -7,7 +7,7 @@ import calculateTotalStats from "@/utils/calculateTotalStats";
 import type { PokemonStats } from "@/types/pokemon";
 
 interface StatsProps {
-  stats: PokemonStats[];
+  stats: PokemonStats[] | undefined;
 }
 
 export default function Stats({ stats }: StatsProps) {
@@ -16,7 +16,7 @@ export default function Stats({ stats }: StatsProps) {
       <p className="text-center text-xl text-bold p-2 lg:h-[60px] lg:pt-3 bg-gradient-to-b from-gray-500 via-gray-700 to-gray-800">
         Stats
       </p>
-      {stats.map((s, index) => (
+      {stats?.map((s, index) => (
         <div
           key={s.stat.name}
           className="flex text-center lg:h-[55px]"
@@ -65,7 +65,7 @@ export default function Stats({ stats }: StatsProps) {
           className="w-1/2 border-1 border-gray-500 p-2 bg-gradient-to-b from-gray-800 via-gray-700 to-gray-600"
           aria-label="Stat value"
         >
-          {stats.reduce(calculateTotalStats, 0)}
+          {stats?.reduce(calculateTotalStats, 0)}
         </p>
       </div>
     </div>

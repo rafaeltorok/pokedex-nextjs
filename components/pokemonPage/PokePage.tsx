@@ -45,7 +45,7 @@ export default async function PokePage({
   const pokemonData = await getPokemon(pokemon.url);
 
   // Get the species information
-  const pokemonSpecies = await getSpecies(pokemonData.name);
+  const pokemonSpecies = await getSpecies(pokemonData?.name);
 
   // Get the evolution chain for the current Pokémon
   const evolutionChain = await getEvolutionChain(
@@ -58,9 +58,9 @@ export default async function PokePage({
 
   // Map each type name to its respective relations
   const firstPokemonType = await getTypeRelations(
-    pokemonData.types[0].type.url,
+    pokemonData?.types[0].type.url || "",
   );
-  const secondPokemonType = pokemonData.types[1]
+  const secondPokemonType = pokemonData?.types[1]
     ? await getTypeRelations(pokemonData.types[1].type.url)
     : null;
 
@@ -110,15 +110,15 @@ export default async function PokePage({
 
 // Return an object with the ability name and description
 async function getAbilityData(
-  pokemonData: Pokemon,
+  pokemonData: Pokemon | null,
   type: string,
 ): Promise<AbilityData> {
   let ability;
 
   if (type === "normal") {
-    ability = pokemonData.abilities.find((ability) => !ability.is_hidden);
+    ability = pokemonData?.abilities.find((ability) => !ability.is_hidden);
   } else if (type === "hidden") {
-    ability = pokemonData.abilities.find(
+    ability = pokemonData?.abilities.find(
       (ability) => ability.is_hidden === true,
     );
   }
