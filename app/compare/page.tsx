@@ -56,7 +56,10 @@ export default async function Page(props: {
         allPokemon={allPokemon}
       />
 
-      
+      <ComparisonTable
+        firstPokeData={firstPokeData}
+        secondPokeData={secondPokeData}
+      />      
     </main>
   );
 }

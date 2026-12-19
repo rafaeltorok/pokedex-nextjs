@@ -18,7 +18,7 @@ export default function ComparisonRow({
   return (
     <div
       aria-label="Comparison row"
-      className="flex mx-auto text-center align-center"
+      className="flex mx-auto text-center h-[50px]"
     >
       <Header header={header} />
 

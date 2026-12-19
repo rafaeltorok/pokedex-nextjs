@@ -14,7 +14,7 @@ export default function PercentageDifference({
   return (
     <div
       aria-label="Comparison row percentage"
-      className="w-1/4 p-2 bg-[#252525]/50"
+      className="flex items-center justify-center w-1/6 px-1 bg-[#252525]/50"
     >
       {firstValue === 0 || secondValue === 0 ? (
         <div>N/A</div>

@@ -8,8 +8,8 @@ import calculateTotalStats from "@/utils/calculateTotalStats";
 import type { Pokemon } from "@/types/pokemon";
 
 interface StatsSectionProps {
-  firstPokeData: Pokemon | undefined;
-  secondPokeData: Pokemon | undefined;
+  firstPokeData: Pokemon | null;
+  secondPokeData: Pokemon | null;
 }
 
 export default function StatsSection({
@@ -38,12 +38,12 @@ export default function StatsSection({
         secondStatValue={secondPokeData?.stats[2].base_stat}
       />
       <ComparisonRow
-        header="Special Attack"
+        header="Sp. Attack"
         firstStatValue={firstPokeData?.stats[3].base_stat}
         secondStatValue={secondPokeData?.stats[3].base_stat}
       />
       <ComparisonRow
-        header="Special Defense"
+        header="Sp. Defense"
         firstStatValue={firstPokeData?.stats[4].base_stat}
         secondStatValue={secondPokeData?.stats[4].base_stat}
       />
