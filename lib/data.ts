@@ -27,7 +27,9 @@ export async function getPokemon(url: string): Promise<Pokemon | null> {
 }
 
 // Get the species for a single Pokémon
-export async function getSpecies(name: string | undefined): Promise<PokemonSpecies | null> {
+export async function getSpecies(
+  name: string | undefined,
+): Promise<PokemonSpecies | null> {
   try {
     // If no name has been provided return null
     if (!name) return null;

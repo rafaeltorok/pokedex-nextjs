@@ -7,7 +7,7 @@ import PercentageDifference from "./PercentageDifference";
 interface ComparisonRowProps {
   header: string;
   firstStatValue: number | undefined;
-  secondStatValue:  number | undefined;
+  secondStatValue: number | undefined;
 }
 
 export default function ComparisonRow({

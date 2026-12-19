@@ -20,9 +20,11 @@ export default function PokemonInfo({ pokemonInfo }: PokemonInfoProps) {
         <p># {pokemonInfo?.id || "0"}</p>
         <p>{pokemonInfo?.name || "N/A"}</p>
       </div>
-      
-      <SpritePicture url={pokemonInfo?.sprites.other.home.front_default || ""} />
-      
+
+      <SpritePicture
+        url={pokemonInfo?.sprites.other.home.front_default || ""}
+      />
+
       <div className="flex" aria-label="Types row">
         {pokemonInfo?.types.length === 1 ? (
           <div

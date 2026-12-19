@@ -53,7 +53,7 @@ export default function SelectField({
             type="search"
             placeholder="Search Pokémon"
             className="w-full p-1"
-            onChange={(e) => setSearchTerm(e.target.value.trimStart()) }
+            onChange={(e) => setSearchTerm(e.target.value.trimStart())}
           />
         </Combobox.InputGroup>
 

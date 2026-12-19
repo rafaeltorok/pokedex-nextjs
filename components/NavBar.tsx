@@ -117,7 +117,10 @@ export default function NavBar() {
           <Link href="/" className="cursor-pointer hover:bg-gray-500 p-2">
             Home
           </Link>
-          <Link href="/compare" className="cursor-pointer hover:bg-gray-500 p-2">
+          <Link
+            href="/compare"
+            className="cursor-pointer hover:bg-gray-500 p-2"
+          >
             Compare
           </Link>
 

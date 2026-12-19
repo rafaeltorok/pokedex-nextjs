@@ -54,7 +54,10 @@ export default function Stats({ stats }: StatsProps) {
           </p>
         </div>
       ))}
-      <div className="flex text-center sm:h-[50px] lg:h-[60px]" aria-label="Stat row">
+      <div
+        className="flex text-center sm:h-[50px] lg:h-[60px]"
+        aria-label="Stat row"
+      >
         <p
           className="w-1/2 text-left border-1 border-gray-500 p-2 bg-gradient-to-b from-gray-800 via-gray-700 to-gray-600"
           aria-label="Stat name"

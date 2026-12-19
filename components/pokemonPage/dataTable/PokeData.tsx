@@ -181,7 +181,9 @@ export default function PokeData({
           />
 
           {/* Sprite section */}
-          <SpritePicture url={pokemonData?.sprites.other.home.front_default || ""} />
+          <SpritePicture
+            url={pokemonData?.sprites.other.home.front_default || ""}
+          />
 
           {/* Pokémon types section */}
           <Types
