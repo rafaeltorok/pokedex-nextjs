@@ -57,7 +57,7 @@ export default async function Page({
 
       return {
         ...d,
-        id: itemData.id || 0,
+        id: itemData?.id || 0,
       };
     }),
   );

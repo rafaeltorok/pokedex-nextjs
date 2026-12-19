@@ -8,15 +8,19 @@
 
 ## About
 
-A Pokédex style web app that presents a list containing all of the Pokémon from Generations I to VII (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos and Alola). Users can select each Pokémon to obtain more info about their base stats, types, abilities and evolutions.
+- A Pokédex style web app that presents a list containing all of the Pokémon from **Generations I to IX** (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar and Paldea).
+
+- Users can select each Pokémon to obtain more info about their **base stats**, **types**, **abilities** and **evolutions**.
+
+- Compare two Pokémon stats values on the **Compare** page.
 
 ### Screenshots
 
 #### Desktop web UI
 
 <div style="display: flex; gap: 1rem;">
-  <img src="./resources/screenshots/pokedex-list-view.png" alt="Pokédex list view" height=250 />
-  <img src="./resources/screenshots/pokemon-info-view.png" alt="Pokémon info card view" height=250 />
+  <img src="./resources/screenshots/pokedex-list-view.png" alt="Pokédex list view" height=325 />
+  <img src="./resources/screenshots/pokemon-info-view.png" alt="Pokémon info card view" height=325 />
 </div>
 
 #### Mobile web UI

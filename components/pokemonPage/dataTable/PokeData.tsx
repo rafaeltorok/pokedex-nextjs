@@ -26,7 +26,7 @@ import type { generationName } from "@/types/icons";
 
 interface PokeDataProps {
   pokemonList: PokemonApiResource[];
-  pokemonData: Pokemon;
+  pokemonData: Pokemon | null;
   evolutionChain: EvolutionChain | null;
   pokemonTypes: TypeDetails[];
   normalAbility: AbilityData;
@@ -66,7 +66,7 @@ export default function PokeData({
 
   // Define the previous and next pages based on the current Pokédex entry position
   const currentPokemonIndex = pokemonList.findIndex(
-    (poke) => poke.name === pokemonData.name,
+    (poke) => poke.name === pokemonData?.name,
   );
   const previous = pokemonList[currentPokemonIndex - 1]?.name || "";
   const next = pokemonList[currentPokemonIndex + 1]?.name || "";
@@ -172,16 +172,18 @@ export default function PokeData({
         <div className="max-h-[500px] sm:max-w-[245px] lg:max-w-[365px] sm:flex sm:flex-col sm:w-1/2 sm:m-2 sm:mr-0.75 sm:mb-0.75">
           {/* Table title - Pokémon name, ID number and Sprite icon */}
           <Title
-            id={pokemonData.id}
-            name={pokemonData.name}
+            id={pokemonData?.id}
+            name={pokemonData?.name}
             spriteIcon={
-              pokemonData.sprites.versions?.[generationIcons]?.icons
+              pokemonData?.sprites.versions?.[generationIcons]?.icons
                 ?.front_default || ""
             }
           />
 
           {/* Sprite section */}
-          <SpritePicture url={pokemonData.sprites.other.home.front_default} />
+          <SpritePicture
+            url={pokemonData?.sprites.other.home.front_default || ""}
+          />
 
           {/* Pokémon types section */}
           <Types
@@ -195,7 +197,7 @@ export default function PokeData({
         </div>
 
         {/* Stats section */}
-        <Stats stats={pokemonData.stats} />
+        <Stats stats={pokemonData?.stats} />
       </div>
 
       {/* Wrapper for the bottom portion of the data table */}
@@ -214,7 +216,7 @@ export default function PokeData({
         <div className="sm:bg-gray-800 sm:flex-col sm:w-1/2 sm:m-2 sm:ml-0.75 sm:mt-0.75 bg-gradient-to-t from-gray-700 via-gray-800 to-gray-900">
           <Evolution
             evolutionChain={evolutionChain}
-            currentName={pokemonData.name}
+            currentName={pokemonData?.name || ""}
           />
         </div>
       </div>

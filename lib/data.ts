@@ -18,14 +18,22 @@ export async function getPokemonList(
 }
 
 // Get a single Pokémon based on its ID value
-export async function getPokemon(url: string): Promise<Pokemon> {
+export async function getPokemon(url: string): Promise<Pokemon | null> {
+  // If no URL has been provided return null
+  if (!url) return null;
+
   const response = await axios.get(url);
   return response.data;
 }
 
 // Get the species for a single Pokémon
-export async function getSpecies(name: string): Promise<PokemonSpecies | null> {
+export async function getSpecies(
+  name: string | undefined,
+): Promise<PokemonSpecies | null> {
   try {
+    // If no name has been provided return null
+    if (!name) return null;
+
     const response = await axios.get(
       `https://pokeapi.co/api/v2/pokemon-species/${name}`,
     );
@@ -33,11 +41,11 @@ export async function getSpecies(name: string): Promise<PokemonSpecies | null> {
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 404) {
       // When a Pokémon has a specific form name, strip the trailing "-form" segment
-      const baseName = name.split("-")[0];
+      const baseName = name?.split("-")[0];
 
       // Try again without the trailing form name
       if (baseName !== name) {
-        return getSpecies(baseName);
+        return getSpecies(baseName || "");
       }
 
       // Base name also 404s, return null
@@ -70,7 +78,7 @@ export async function getEvolutionChain(
 
 // Get the description for a single ability
 export async function getAbilityDescription(
-  url: string,
+  url: string | null,
 ): Promise<AbilityDescription | null> {
   // If no ability was found, return null
   if (!url) return null;
@@ -81,7 +89,7 @@ export async function getAbilityDescription(
 
 // Get the damage relations for a single type
 export async function getTypeRelations(
-  url: string,
+  url: string | null,
 ): Promise<TypeDetails | null> {
   // If no type relations were found, return null
   if (!url) return null;

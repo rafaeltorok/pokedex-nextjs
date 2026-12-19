@@ -7,8 +7,8 @@ import { useState } from "react";
 import capitalize from "@/utils/capitalize";
 
 interface TitleProps {
-  id: number;
-  name: string;
+  id: number | undefined;
+  name: string | undefined;
   spriteIcon: string | null | undefined;
 }
 
@@ -35,7 +35,7 @@ export default function Title({ id, name, spriteIcon }: TitleProps) {
 
       {/* Pokémon name */}
       <span className="w-5/8 text-2xl overflow-auto scrollbar-none">
-        {capitalize(name)}
+        {capitalize(name || "")}
       </span>
 
       {/* Sprite icon */}
