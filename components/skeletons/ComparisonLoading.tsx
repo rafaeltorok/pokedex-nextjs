@@ -1,6 +1,6 @@
 export default function ComparisonLoading() {
   return (
-    <div className="animate-pulse">
+    <div className="animate-pulse mx-auto min-w-[350px] w-full max-w-[550px] sm:w-[550px]">
       {/* Loading message on the top of the page */}
       <div
         className="
@@ -15,8 +15,7 @@ export default function ComparisonLoading() {
       {/* Wrapper for the comparison selection form */}
       <div
         className="
-          max-w-[90%]
-          w-full sm:w-[400px]
+          max-w-[400px] w-full sm:w-[400px]
           mt-2 mb-10 mx-auto
         "
       >
@@ -30,12 +29,12 @@ export default function ComparisonLoading() {
             p-5
           "
         >
-          {/* Wrapper for the cards selection fields */}
+          {/* Wrapper for the Pokémon selection fields */}
           <div className="mb-2 mt-9 flex flex-col gap-9">
-            {/* First card selection */}
+            {/* First Pokémon selection */}
             {renderSelectionField()}
 
-            {/* Second card selection */}
+            {/* Second Pokémon selection */}
             {renderSelectionField()}
           </div>
 
@@ -54,52 +53,37 @@ export default function ComparisonLoading() {
       <div
         className="
           flex flex-col
-          min-w-[300px] max-w-[500px]
+          w-full
           mx-auto
           rounded-xl
           bg-black/75
           p-2
         "
       >
-        {/* Comparison title section */}
+        {/* Comparison Pokémon info section */}
         <div
           className="
-            w-full
-            p-11
+            flex flex-col
             bg-gray-700 dark:bg-gray-900/50
             rounded-t-xl
           "
-        />
+        >
+          {/* Pokémon IDs and names row */}
+          <div className="h-[100px] bg-black/50 w-[270px] sm:w-[350px] mx-auto" />
 
-        {/* Specifications section */}
-        <div className="flex flex-col">
-          {renderSectionHeader()}
-          {renderSection()}
+          {/* Sprite pictures row */}
+          <div className="h-[200px] bg-gray-700 dark:bg-gray-900/50 w-[270px] sm:w-[350px] mx-auto" />
+
+          {/* Pokémon types row */}
+          <div className="h-[40px] bg-black/50 w-[270px] sm:w-[350px] mx-auto" />
         </div>
 
-        {/* Clock speeds section */}
+        {/* Stats section */}
         <div className="flex flex-col">
-          {renderSectionHeader()}
-          {renderSection()}
-        </div>
+          <div className="bg-gray-600 dark:bg-gray-800/75 w-full h-[45px]" />
 
-        {/* Theoretical performance section */}
-        <div className="flex flex-col">
-          {renderSectionHeader()}
-          {renderSection()}
+          <div className="h-[350px] bg-gray-700 dark:bg-gray-900/75 w-full" />
         </div>
-
-        {/* Override controls */}
-        {renderSectionHeader()}
-        <div
-          className="
-            h-[35px] w-full
-            bg-gray-700 dark:bg-gray-900/75
-            border-1 border-gray-700/25
-            rounded-xl
-            my-1
-          "
-        />
       </div>
     </div>
   );
@@ -109,12 +93,4 @@ function renderSelectionField() {
   return (
     <div className="flex bg-gray-600 dark:bg-gray-900/75 rounded h-[65px] sm:h-[50px]" />
   );
-}
-
-function renderSectionHeader() {
-  return <div className="bg-gray-600 dark:bg-gray-800/75 w-full h-[45px]" />;
-}
-
-function renderSection() {
-  return <div className="h-[150px] bg-gray-700 dark:bg-gray-900/75 w-full" />;
 }
