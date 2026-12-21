@@ -8,26 +8,29 @@ interface ComparisonRowProps {
   header: string;
   firstStatValue: number | undefined;
   secondStatValue: number | undefined;
+  even: boolean;
 }
 
 export default function ComparisonRow({
   header,
   firstStatValue,
   secondStatValue,
+  even,
 }: ComparisonRowProps) {
   return (
     <div
       aria-label="Comparison row"
       className="flex mx-auto text-center h-[50px]"
     >
-      <Header header={header} />
+      <Header header={header} even={even} />
 
-      <DataField value={firstStatValue} />
-      <DataField value={secondStatValue} />
+      <DataField value={firstStatValue} even={even} />
+      <DataField value={secondStatValue} even={even} />
 
       <PercentageDifference
         firstValue={firstStatValue || 0}
         secondValue={secondStatValue || 0}
+        even={even}
       />
     </div>
   );

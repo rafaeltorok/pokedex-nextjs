@@ -17,8 +17,8 @@ export default function PokemonInfo({ pokemonInfo }: PokemonInfoProps) {
   return (
     <div className="flex flex-col">
       <div className="overflow-auto h-[75px] scrollbar-none mb-2">
-        <p># {pokemonInfo?.id || "0"}</p>
-        <p>{pokemonInfo?.name || "N/A"}</p>
+        <p className="text-[1.25rem]"># {pokemonInfo?.id || "0"}</p>
+        <p className="text-[1.75rem]">{pokemonInfo?.name || "N/A"}</p>
       </div>
 
       <SpritePicture

@@ -13,12 +13,10 @@ export default function InfoSection({
   secondPokemonData,
 }: InfoSectionProps) {
   return (
-    <div aria-label="Comparison title" className="flex mx-auto">
-      <div className="w-1/6"></div>
-
+    <div aria-label="Comparison title" className="flex mx-auto gap-1">
       <div
         className="
-          w-2/6
+          w-1/2
           bg-black/25
           text-2xl font-extrabold
           rounded-tl-xl
@@ -33,7 +31,7 @@ export default function InfoSection({
 
       <div
         className="
-          w-2/6
+          w-1/2
           bg-black/25
           text-2xl font-extrabold
           rounded-tr-xl
@@ -44,21 +42,6 @@ export default function InfoSection({
         "
       >
         <PokemonInfo pokemonInfo={secondPokemonData} />
-      </div>
-
-      <div
-        className="
-          w-1/6
-          bg-black/25
-          px-1 pt-2
-          text-md font-extrabold
-          rounded-tr-xl
-          text-center
-          overflow-auto
-          scrollbar-none
-        "
-      >
-        Difference (in %)
       </div>
     </div>
   );

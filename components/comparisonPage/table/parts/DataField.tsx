@@ -1,14 +1,15 @@
 interface DataFieldProps {
   value: number | undefined;
+  even: boolean;
 }
 
-export default function DataField({ value }: DataFieldProps) {
+export default function DataField({ value, even }: DataFieldProps) {
   return (
     <div
       aria-label="Comparison data field"
-      className="flex items-center justify-center w-2/6 px-2"
+      className={`flex items-center justify-center w-1/4 px-2 ${even ? "bg-[#050505]/50" : "bg-[#171717]/50"}`}
     >
-      {String(value) || "N/A"}
+      {value || "N/A"}
     </div>
   );
 }
