@@ -1,6 +1,6 @@
 export default function ComparisonLoading() {
   return (
-    <div className="animate-pulse mx-auto min-w-[350px] w-full max-w-[550px] sm:w-[550px]">
+    <div className="animate-pulse mx-auto w-[100vw] sm:w-[550px]">
       {/* Loading message on the top of the page */}
       <div
         className="
@@ -15,7 +15,7 @@ export default function ComparisonLoading() {
       {/* Wrapper for the comparison selection form */}
       <div
         className="
-          max-w-[400px] w-full sm:w-[400px]
+          w-full sm:w-[400px]
           mt-2 mb-10 mx-auto
         "
       >
@@ -53,7 +53,7 @@ export default function ComparisonLoading() {
       <div
         className="
           flex flex-col
-          w-full
+          w-full max-w-[550px]
           mx-auto
           rounded-xl
           bg-black/75
@@ -69,13 +69,13 @@ export default function ComparisonLoading() {
           "
         >
           {/* Pokémon IDs and names row */}
-          <div className="h-[100px] bg-black/50 w-[270px] sm:w-[350px] mx-auto" />
+          <div className="h-[100px] bg-black/50 w-full mx-auto" />
 
           {/* Sprite pictures row */}
-          <div className="h-[200px] bg-gray-700 dark:bg-gray-900/50 w-[270px] sm:w-[350px] mx-auto" />
+          <div className="h-[200px] sm:h-[265px] bg-gray-700 dark:bg-gray-900/50 w-full mx-auto" />
 
           {/* Pokémon types row */}
-          <div className="h-[40px] bg-black/50 w-[270px] sm:w-[350px] mx-auto" />
+          <div className="h-[50px] bg-black/50 w-full mx-auto" />
         </div>
 
         {/* Stats section */}
