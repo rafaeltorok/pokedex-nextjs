@@ -22,7 +22,7 @@ export default function ComparisonTable({
           className="
             flex flex-col
             overflow-auto
-            min-w-[300px] max-w-[550px]
+            min-w-[300px] max-w-[100vw] sm:max-w-[550px]
             mx-auto
             p-1
             bg-black/50
