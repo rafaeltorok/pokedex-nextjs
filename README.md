@@ -18,9 +18,10 @@
 
 #### Desktop web UI
 
-<div style="display: flex; gap: 1rem;">
+<div style="display: flex; gap: 0.5rem;">
   <img src="./resources/screenshots/pokedex-list-view.png" alt="Pokédex list view" height=325 />
   <img src="./resources/screenshots/pokemon-info-view.png" alt="Pokémon info card view" height=325 />
+  <img src="./resources/screenshots/pokemon-stats-comparison.png" alt="Pokémon stats comparison" height=325 />
 </div>
 
 #### Mobile web UI
