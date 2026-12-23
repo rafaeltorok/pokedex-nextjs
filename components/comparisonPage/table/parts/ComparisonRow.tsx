@@ -24,8 +24,8 @@ export default function ComparisonRow({
     >
       <Header header={header} even={even} />
 
-      <DataField value={firstStatValue} even={even} />
-      <DataField value={secondStatValue} even={even} />
+      <DataField value={firstStatValue} even={even} order="first" />
+      <DataField value={secondStatValue} even={even} order="second" />
 
       <PercentageDifference
         firstValue={firstStatValue || 0}
