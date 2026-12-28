@@ -119,33 +119,49 @@ test.describe("testing the Pokédex pages", () => {
       await page.goto("/kanto");
     });
 
-    test("the counter should display the total amount of Pokémon by default", async ({ page }) => {
+    test("the counter should display the total amount of Pokémon by default", async ({
+      page,
+    }) => {
       await expect(page.getByText(/total pokémon: 151/i)).toBeVisible();
     });
 
-    test("it should display the amount of search results when there is a search term present", async ({ page }) => {
+    test("it should display the amount of search results when there is a search term present", async ({
+      page,
+    }) => {
       // Insert the search term within the URL params
       await page.goto("/kanto?query=saur");
 
       // Wait for the page to finish loading
-      await expect(page.getByRole("heading", { name: /kanto pokédex/i })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: /kanto pokédex/i }),
+      ).toBeVisible();
 
       // Confirm the amount of entries being displayed is correct
-      const pokemonEntries = await page.getByRole("link", { name: "Pokémon list entry", exact: true }).count();
+      const pokemonEntries = await page
+        .getByRole("link", { name: "Pokémon list entry", exact: true })
+        .count();
 
       // Assert the correct amount of search results is being displayed
-      await expect(page.getByText(new RegExp(`search results: ${pokemonEntries}`, "i"))).toBeVisible();
+      await expect(
+        page.getByText(new RegExp(`search results: ${pokemonEntries}`, "i")),
+      ).toBeVisible();
     });
 
-    test("when no search results were found, the counter should not be visible", async ({ page }) => {
+    test("when no search results were found, the counter should not be visible", async ({
+      page,
+    }) => {
       // Insert the search term within the URL params
       await page.goto("/kanto?query=missingno");
 
       // Wait for the page to finish loading
-      await expect(page.getByRole("heading", { name: /kanto pokédex/i })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: /kanto pokédex/i }),
+      ).toBeVisible();
 
       // Confirm there is a proper message being displayed within the page
-      await expect(page.getByRole("heading", { name: /no pokémon found/i })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: /no pokémon found/i }),
+      ).toBeVisible();
 
       // Assert the counter is not being displayed
       await expect(page.getByText(/search results:/i)).not.toBeVisible();
