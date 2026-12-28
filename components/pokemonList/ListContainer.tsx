@@ -16,6 +16,8 @@ interface ListContainerProps {
   regionName: string;
   totalPages: number;
   currentPage: number;
+  searchQuery: string | undefined;
+  totalPokemon: number;
 }
 
 export default function ListContainer({
@@ -23,6 +25,8 @@ export default function ListContainer({
   regionName,
   totalPages,
   currentPage,
+  searchQuery,
+  totalPokemon,
 }: ListContainerProps) {
   const { isPending, navigate } = useNavigation();
 
@@ -30,6 +34,15 @@ export default function ListContainer({
     <div>
       {/* Controls the amount of Pokémon per page */}
       <Limit />
+
+      {/* Pokémon counter / Search results found */}
+      <div className="max-w-[350px] mx-auto my-2">
+        {searchQuery?.trim() ? (
+          <p>Search results: {totalPokemon}</p>
+        ) : (
+          <p>Total Pokémon: {totalPokemon}</p>
+        )}
+      </div>
 
       {/* Paginated Pokémon list */}
       <List
