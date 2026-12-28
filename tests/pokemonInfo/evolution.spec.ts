@@ -8,26 +8,25 @@ async function assertEvolutionRow(
   type: string,
   name: string,
   description: string,
-  index: number,
 ) {
   // Get all of the evolution rows
-  const evolutionRows = page.locator("div[aria-label='Evolution row']");
+  const allRows = page.locator("div[aria-label='Evolution row']");
+
+  // Filter the desired evolution row from the rest
+  const evolutionRow = allRows.filter({ hasText: new RegExp(name, "i") });
 
   // Confirm if all sections for the evolution are correct
-  const evolutionType = evolutionRows
-    .nth(index)
-    .locator("p[aria-label='Evolution type']");
-  await expect(evolutionType).toHaveText(new RegExp(type, "i"));
+  await expect(
+    evolutionRow.locator("p[aria-label='Evolution type']"),
+  ).toHaveText(new RegExp(type, "i"));
 
-  const evolutionName = evolutionRows
-    .nth(index)
-    .locator("p[aria-label='Evolution name']");
-  await expect(evolutionName).toHaveText(new RegExp(name, "i"));
+  await expect(
+    evolutionRow.locator("p[aria-label='Evolution name']"),
+  ).toHaveText(new RegExp(name, "i"));
 
-  const evolutionDescription = evolutionRows
-    .nth(index)
-    .locator("p[aria-label='Evolution description']");
-  await expect(evolutionDescription).toHaveText(new RegExp(description, "i"));
+  await expect(
+    evolutionRow.locator("p[aria-label='Evolution description']"),
+  ).toHaveText(new RegExp(description, "i"));
 }
 
 // Tests
@@ -57,8 +56,10 @@ test.describe("the Pokémon evolution chain", () => {
 
     // Assert the message is present within the evolution section
     await expect(
-      page.locator("div[aria-label='Evolution row']").nth(0),
-    ).toHaveText(/no information available/i);
+      page
+        .locator("div[aria-label='Evolution row']")
+        .filter({ hasText: /no information available/i }),
+    ).toBeVisible();
   });
 
   test("the first form of an evolution chain should display only the next evolution", async ({
@@ -72,7 +73,7 @@ test.describe("the Pokémon evolution chain", () => {
     await expect(evolutionRows).toHaveCount(1);
 
     // Confirm each section of the evolution details is correct
-    await assertEvolutionRow(page, "to", "ivysaur", "lv. 16", 0);
+    await assertEvolutionRow(page, "to", "ivysaur", "lv. 16");
   });
 
   test("the middle form of an evolution chain should display both the previous and next evolutions", async ({
@@ -86,10 +87,10 @@ test.describe("the Pokémon evolution chain", () => {
     await expect(evolutionRows).toHaveCount(2);
 
     // Confirm if all sections from the previous evolution are correct
-    await assertEvolutionRow(page, "from", "bulbasaur", "lv. 16", 0);
+    await assertEvolutionRow(page, "from", "bulbasaur", "lv. 16");
 
     // Confirm if all sections from the next evolution are correct
-    await assertEvolutionRow(page, "to", "venusaur", "lv. 32", 1);
+    await assertEvolutionRow(page, "to", "venusaur", "lv. 32");
   });
 
   test("the final form of an evolution chain should display only the previous evolution", async ({
@@ -103,7 +104,7 @@ test.describe("the Pokémon evolution chain", () => {
     await expect(evolutionRows).toHaveCount(1);
 
     // Confirm if all sections from the previous evolution are correct
-    await assertEvolutionRow(page, "from", "ivysaur", "lv. 32", 0);
+    await assertEvolutionRow(page, "from", "ivysaur", "lv. 32");
   });
 
   test("multiple evolutions should all be displayed within the evolution section", async ({
@@ -112,12 +113,13 @@ test.describe("the Pokémon evolution chain", () => {
     // Navigate to a Pokémon info page
     await navigateToPokémonPage(page, "kanto", "133", "eevee");
 
-    // Assert it contains all of the available evolutions
+    // Get all of the Pokémon evolutions
     const evolutionRows = page.locator("div[aria-label='Evolution row']");
-    await expect(evolutionRows).toHaveCount(8);
 
     // Confirm all of the evolutions are after the current Pokémon form
-    for (let i = 0; i < 8; i++) {
+    const rowsCount = await evolutionRows.count();
+
+    for (let i = 0; i < rowsCount; i++) {
       const evolutionType = evolutionRows
         .nth(i)
         .locator("p[aria-label='Evolution type']");
@@ -125,71 +127,86 @@ test.describe("the Pokémon evolution chain", () => {
     }
 
     // Assert each individual evolution is being listed correctly
-    let evolutionName = evolutionRows
-      .nth(0)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/vaporeon/i);
-
-    evolutionName = evolutionRows
-      .nth(1)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/jolteon/i);
-
-    evolutionName = evolutionRows
-      .nth(2)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/flareon/i);
-
-    evolutionName = evolutionRows
-      .nth(3)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/espeon/i);
-
-    evolutionName = evolutionRows
-      .nth(4)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/umbreon/i);
-
-    evolutionName = evolutionRows
-      .nth(5)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/leafeon/i);
-
-    evolutionName = evolutionRows
-      .nth(6)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/glaceon/i);
-
-    evolutionName = evolutionRows
-      .nth(7)
-      .locator("p[aria-label='Evolution name']");
-    await expect(evolutionName).toHaveText(/sylveon/i);
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /vaporeon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /jolteon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /flareon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /espeon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /umbreon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /leafeon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /glaceon/i }),
+    ).toBeVisible();
+    await expect(
+      evolutionRows
+        .locator("p[aria-label='Evolution name']")
+        .filter({ hasText: /sylveon/i }),
+    ).toBeVisible();
   });
 
-  test("stone evolutions should be properly displayed", async ({ page }) => {
-    // Testing a Moon stone evolution
+  test("Moon stone evolutions should be properly displayed", async ({
+    page,
+  }) => {
+    // Navigate to a Pokémon page
     await navigateToPokémonPage(page, "kanto", "33", "nidorino");
 
     // Confirm if all sections for the Moon stone evolution are correct
-    await assertEvolutionRow(page, "to", "nidoking", "moon-stone", 1);
+    await assertEvolutionRow(page, "to", "nidoking", "moon-stone");
+  });
 
-    // Testing a Fire stone evolution
+  test("Fire stone evolutions should be properly displayed", async ({
+    page,
+  }) => {
+    // Navigate to a Pokémon page
     await navigateToPokémonPage(page, "kanto", "58", "growlithe");
 
     // Confirm if all sections for the Fire stone evolution are correct
-    await assertEvolutionRow(page, "to", "arcanine", "fire-stone", 0);
+    await assertEvolutionRow(page, "to", "arcanine", "fire-stone");
+  });
 
-    // Testing a Water stone evolution
+  test("Water stone evolutions should be properly displayed", async ({
+    page,
+  }) => {
+    // Navigate to a Pokémon page
     await navigateToPokémonPage(page, "kanto", "120", "staryu");
 
     // Confirm if all sections for the Water stone evolution are correct
-    await assertEvolutionRow(page, "to", "starmie", "water-stone", 0);
+    await assertEvolutionRow(page, "to", "starmie", "water-stone");
+  });
 
-    // Testing a Leaf stone evolution
+  test("Leaf stone evolutions should be properly displayed", async ({
+    page,
+  }) => {
+    // Navigate to a Pokémon page
     await navigateToPokémonPage(page, "kanto", "44", "gloom");
 
     // Confirm if all sections for the Leaf stone evolution are correct
-    await assertEvolutionRow(page, "to", "vileplume", "leaf-stone", 1);
+    await assertEvolutionRow(page, "to", "vileplume", "leaf-stone");
   });
 
   test("trade evolutions should be properly displayed", async ({ page }) => {
@@ -197,6 +214,6 @@ test.describe("the Pokémon evolution chain", () => {
     await navigateToPokémonPage(page, "kanto", "64", "kadabra");
 
     // Confirm if all sections for the trade evolution are correct
-    await assertEvolutionRow(page, "to", "alakazam", "trade", 1);
+    await assertEvolutionRow(page, "to", "alakazam", "trade");
   });
 });

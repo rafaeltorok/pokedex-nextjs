@@ -72,6 +72,8 @@ export default async function Page({
           regionName={regionName}
           totalPages={totalPages}
           currentPage={currentPage}
+          searchQuery={query}
+          totalPokemon={pokemonList.length}
         />
       ) : (
         <h2 className="my-5">No pokémon found</h2>

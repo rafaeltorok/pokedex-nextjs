@@ -25,10 +25,20 @@ export default function ListLoading() {
           "
         />
 
-        {/* Pokémons per page selector */}
+        {/* Pokémon per page selector */}
         <div
           className="
             h-[25px] w-[225px]
+            mx-auto mb-4
+            bg-gray-400/75 dark:bg-gray-700/75
+            rounded-xl
+          "
+        />
+
+        {/* Total Pokémon counter */}
+        <div
+          className="
+            h-[25px] w-[175px]
             mx-auto mb-4
             bg-gray-400/75 dark:bg-gray-700/75
             rounded-xl
