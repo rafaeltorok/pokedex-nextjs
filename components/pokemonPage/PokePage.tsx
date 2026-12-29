@@ -95,9 +95,10 @@ export default async function PokePage({
 
       {/* Return button */}
       <Link
-        href={searchQuery
-          ? `/${regionName}?query=${encodeURIComponent(searchQuery)}`
-          : `/${regionName}`
+        href={
+          searchQuery
+            ? `/${regionName}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}`
         }
         className="
           w-full p-2

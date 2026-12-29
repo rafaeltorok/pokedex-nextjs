@@ -29,7 +29,7 @@ export default async function KantoPokePage({
 }) {
   // Get the name from the URL
   const { name } = await params;
-    
+
   // Extract the query search term
   const searchParamsPromise = await searchParams;
   const query = searchParamsPromise?.query?.trim() || "";

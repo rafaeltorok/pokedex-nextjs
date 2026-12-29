@@ -32,9 +32,10 @@ export default function NavArrows({
           "
         >
           <Link
-            href={searchQuery
-              ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
-              : `/${regionName}/${previous}`
+            href={
+              searchQuery
+                ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
+                : `/${regionName}/${previous}`
             }
           >
             ◀
@@ -57,9 +58,10 @@ export default function NavArrows({
           "
         >
           <Link
-            href={searchQuery
-              ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
-              : `/${regionName}/${next}`
+            href={
+              searchQuery
+                ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
+                : `/${regionName}/${next}`
             }
           >
             ▶

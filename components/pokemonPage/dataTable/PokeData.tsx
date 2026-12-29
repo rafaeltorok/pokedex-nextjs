@@ -66,7 +66,6 @@ export default function PokeData({
     ? `linear-gradient(to bottom right, ${strong(pokemonTypes[0].name)} 40%, ${strong(pokemonTypes[1].name)} 60%)`
     : `linear-gradient(to bottom right, ${strong(pokemonTypes[0].name)} 50%, white 100%)`;
 
-  
   // Filter the Pokémon list based on a query term if available
   const filteredList = pokemonList.filter((p) => {
     return p.name.includes(searchQuery?.toLowerCase() || "");
@@ -96,9 +95,10 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(searchQuery
-          ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
-          : `/${regionName}/${previous}`
+        router.push(
+          searchQuery
+            ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${previous}`,
         );
       }
 
@@ -109,16 +109,25 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(searchQuery
-          ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
-          : `/${regionName}/${next}`
+        router.push(
+          searchQuery
+            ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${next}`,
         );
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [previous, next, router, regionName, showDamageRelations, showMessage, searchQuery]);
+  }, [
+    previous,
+    next,
+    router,
+    regionName,
+    showDamageRelations,
+    showMessage,
+    searchQuery,
+  ]);
 
   // Handles the Touch screen swipe to change the page
   const swipeHandler = useSwipeable({
@@ -130,9 +139,10 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(searchQuery
-          ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
-          : `/${regionName}/${previous}`
+        router.push(
+          searchQuery
+            ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${previous}`,
         );
       }
 
@@ -143,9 +153,10 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(searchQuery
-          ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
-          : `/${regionName}/${next}`
+        router.push(
+          searchQuery
+            ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${next}`,
         );
       }
     },
@@ -220,7 +231,12 @@ export default function PokeData({
           />
 
           {/* Navigation arrows */}
-          <NavArrows previous={previous} next={next} regionName={regionName} searchQuery={searchQuery} />
+          <NavArrows
+            previous={previous}
+            next={next}
+            regionName={regionName}
+            searchQuery={searchQuery}
+          />
         </div>
 
         {/* Stats section */}
