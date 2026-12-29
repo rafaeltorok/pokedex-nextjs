@@ -52,6 +52,7 @@ export default function ListContainer({
         currentPage={currentPage}
         isPending={isPending}
         navigate={navigate}
+        searchQuery={searchQuery}
       />
 
       {/* Page navigation controls */}

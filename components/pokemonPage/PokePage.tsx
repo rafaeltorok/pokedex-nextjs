@@ -26,6 +26,7 @@ interface PokemonPageProps {
   baseUrl: string;
   regionName: string;
   generationIcons: generationName;
+  searchQuery: string | undefined;
 }
 
 export default async function PokePage({
@@ -33,6 +34,7 @@ export default async function PokePage({
   baseUrl,
   regionName,
   generationIcons,
+  searchQuery,
 }: PokemonPageProps) {
   const pokemonList = await getPokemonList(baseUrl);
   const pokemon = pokemonList.find((p) => p.name === pokeName);
@@ -88,11 +90,16 @@ export default async function PokePage({
         hiddenAbility={hiddenAbility}
         regionName={regionName}
         generationIcons={generationIcons}
+        searchQuery={searchQuery}
       />
 
       {/* Return button */}
       <Link
-        href={`/${regionName}`}
+        href={
+          searchQuery
+            ? `/${regionName}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}`
+        }
         className="
           w-full p-2
           mx-auto my-5 text-xl text-center

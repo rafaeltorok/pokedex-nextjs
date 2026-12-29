@@ -14,16 +14,26 @@ interface ItemProps {
   pokemon: PokemonApiResource;
   regionName: string;
   id: number;
+  searchQuery: string | undefined;
 }
 
-export default function Item({ pokemon, regionName, id }: ItemProps) {
+export default function Item({
+  pokemon,
+  regionName,
+  id,
+  searchQuery,
+}: ItemProps) {
   const [isIconLoading, setIsIconLoading] = useState(true);
 
   return (
     <div className="relative">
       {/* Clickable Pokédex list item */}
       <Link
-        href={`/${regionName}/${pokemon.name}`}
+        href={
+          searchQuery
+            ? `/${regionName}/${pokemon.name}?query=${searchQuery}`
+            : `/${regionName}/${pokemon.name}`
+        }
         aria-label="Pokémon list entry"
         className="
           relative overflow-hidden

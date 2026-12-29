@@ -20,11 +20,19 @@ export async function generateMetadata({
 
 export default async function KalosPokePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ name: string }>;
+  searchParams?: Promise<{
+    query?: string;
+  }>;
 }) {
   // Get the name from the URL
   const { name } = await params;
+
+  // Extract the query search term
+  const searchParamsPromise = await searchParams;
+  const query = searchParamsPromise?.query?.trim() || "";
 
   // Create the API url
   const baseUrl = "https://pokeapi.co/api/v2/pokemon?offset=649&limit=72";
@@ -36,6 +44,7 @@ export default async function KalosPokePage({
         baseUrl={baseUrl}
         regionName="kalos"
         generationIcons="generation-vii"
+        searchQuery={query}
       />
     </section>
   );

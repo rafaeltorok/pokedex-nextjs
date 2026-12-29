@@ -18,6 +18,7 @@ interface ListProps {
   currentPage: number;
   isPending: boolean;
   navigate: (pageNumber: number) => void;
+  searchQuery: string | undefined;
 }
 
 export default function List({
@@ -27,6 +28,7 @@ export default function List({
   currentPage,
   isPending,
   navigate,
+  searchQuery,
 }: ListProps) {
   // Handles keyboard navigation
   useEffect(() => {
@@ -79,6 +81,7 @@ export default function List({
             pokemon={p}
             regionName={regionName}
             id={p.id || 0}
+            searchQuery={searchQuery}
           />
         ))}
       </ul>

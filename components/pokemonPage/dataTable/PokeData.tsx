@@ -33,6 +33,7 @@ interface PokeDataProps {
   hiddenAbility: AbilityData;
   regionName: string;
   generationIcons: generationName;
+  searchQuery: string | undefined;
 }
 
 export default function PokeData({
@@ -44,6 +45,7 @@ export default function PokeData({
   hiddenAbility,
   regionName,
   generationIcons,
+  searchQuery,
 }: PokeDataProps) {
   const router = useRouter();
 
@@ -64,12 +66,24 @@ export default function PokeData({
     ? `linear-gradient(to bottom right, ${strong(pokemonTypes[0].name)} 40%, ${strong(pokemonTypes[1].name)} 60%)`
     : `linear-gradient(to bottom right, ${strong(pokemonTypes[0].name)} 50%, white 100%)`;
 
+  // Filter the Pokémon list based on a query term if available
+  const filteredList = pokemonList.filter((p) => {
+    return p.name.includes(searchQuery?.toLowerCase() || "");
+  });
+
   // Define the previous and next pages based on the current Pokédex entry position
-  const currentPokemonIndex = pokemonList.findIndex(
+  const currentPokemonIndex = filteredList.findIndex(
     (poke) => poke.name === pokemonData?.name,
   );
-  const previous = pokemonList[currentPokemonIndex - 1]?.name || "";
-  const next = pokemonList[currentPokemonIndex + 1]?.name || "";
+
+  let previous = "";
+  let next = "";
+
+  // Guards against invalid index entries
+  if (currentPokemonIndex !== -1) {
+    previous = filteredList[currentPokemonIndex - 1]?.name || "";
+    next = filteredList[currentPokemonIndex + 1]?.name || "";
+  }
 
   // Handles keyboard navigation
   useEffect(() => {
@@ -81,7 +95,11 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(`/${regionName}/${previous}`);
+        router.push(
+          searchQuery
+            ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${previous}`,
+        );
       }
 
       // Right arrow key
@@ -91,13 +109,25 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(`/${regionName}/${next}`);
+        router.push(
+          searchQuery
+            ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${next}`,
+        );
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [previous, next, router, regionName, showDamageRelations, showMessage]);
+  }, [
+    previous,
+    next,
+    router,
+    regionName,
+    showDamageRelations,
+    showMessage,
+    searchQuery,
+  ]);
 
   // Handles the Touch screen swipe to change the page
   const swipeHandler = useSwipeable({
@@ -109,7 +139,11 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(`/${regionName}/${previous}`);
+        router.push(
+          searchQuery
+            ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${previous}`,
+        );
       }
 
       // Next page
@@ -119,7 +153,11 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(`/${regionName}/${next}`);
+        router.push(
+          searchQuery
+            ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
+            : `/${regionName}/${next}`,
+        );
       }
     },
     delta: 50, // Define the min amount of pixels before a swipe is registered
@@ -193,7 +231,12 @@ export default function PokeData({
           />
 
           {/* Navigation arrows */}
-          <NavArrows previous={previous} next={next} regionName={regionName} />
+          <NavArrows
+            previous={previous}
+            next={next}
+            regionName={regionName}
+            searchQuery={searchQuery}
+          />
         </div>
 
         {/* Stats section */}
