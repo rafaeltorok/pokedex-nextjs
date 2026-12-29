@@ -167,4 +167,60 @@ test.describe("testing the Pokédex pages", () => {
       await expect(page.getByText(/search results:/i)).not.toBeVisible();
     });
   });
+
+  test.describe("the search query params", () => {
+    test("the search query param should be preserved when selecting a Pokémon entry", async ({
+      page,
+    }) => {
+      // Insert the search term within the URL params
+      await page.goto("/kanto?query=saur");
+
+      // Wait for the page to finish loading
+      await expect(
+        page.getByRole("heading", { name: /kanto pokédex/i }),
+      ).toBeVisible();
+
+      // Click on a search result
+      await page
+        .getByRole("link")
+        .filter({ hasText: /bulbasaur/i })
+        .click();
+
+      // Assert the correct query param is present
+      await expect(page).toHaveURL((url) => {
+        const params = url.searchParams;
+        return params.has("query") && params.get("query") === "saur";
+      });
+    });
+
+    test("the Return button should preserve the search query param", async ({
+      page,
+    }) => {
+      // Insert the search term within the URL params
+      await page.goto("/kanto?query=saur");
+
+      // Wait for the page to finish loading
+      await expect(
+        page.getByRole("heading", { name: /kanto pokédex/i }),
+      ).toBeVisible();
+
+      // Click on a search result
+      await page
+        .getByRole("link")
+        .filter({ hasText: /bulbasaur/i })
+        .click();
+
+      // Wait for the Return button to be rendered
+      await expect(page.getByRole("link", { name: /return/i })).toBeVisible();
+
+      // Click on the button
+      await page.getByRole("link", { name: /return/i }).click();
+
+      // Assert the query param is still present
+      await expect(page).toHaveURL((url) => {
+        const params = url.searchParams;
+        return params.has("query") && params.get("query") === "saur";
+      });
+    });
+  });
 });
