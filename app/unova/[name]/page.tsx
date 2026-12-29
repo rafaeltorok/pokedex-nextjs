@@ -20,11 +20,19 @@ export async function generateMetadata({
 
 export default async function UnovaPokePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ name: string }>;
+  searchParams?: Promise<{
+    query?: string;
+  }>;
 }) {
   // Get the name from the URL
   const { name } = await params;
+
+  // Extract the query search term
+  const searchParamsPromise = await searchParams;
+  const query = searchParamsPromise?.query?.trim() || "";
 
   // Create the API url
   const baseUrl = "https://pokeapi.co/api/v2/pokemon?offset=493&limit=156";
@@ -36,6 +44,7 @@ export default async function UnovaPokePage({
         baseUrl={baseUrl}
         regionName="unova"
         generationIcons="generation-vi"
+        searchQuery={query}
       />
     </section>
   );

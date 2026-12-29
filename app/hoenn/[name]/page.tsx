@@ -20,11 +20,19 @@ export async function generateMetadata({
 
 export default async function HoennPokePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ name: string }>;
+  searchParams?: Promise<{
+    query?: string;
+  }>;
 }) {
   // Get the name from the URL
   const { name } = await params;
+
+  // Extract the query search term
+  const searchParamsPromise = await searchParams;
+  const query = searchParamsPromise?.query?.trim() || "";
 
   // Create the API url
   const baseUrl = "https://pokeapi.co/api/v2/pokemon?offset=251&limit=135";
@@ -36,6 +44,7 @@ export default async function HoennPokePage({
         baseUrl={baseUrl}
         regionName="hoenn"
         generationIcons="generation-iii"
+        searchQuery={query}
       />
     </section>
   );
