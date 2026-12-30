@@ -24,7 +24,7 @@ export default function Home() {
             <li>
               The complete Pokédex from Generations I to VII (Kanto to Alola)
             </li>
-            <li>Filter the Pokémon by name</li>
+            <li>Filter the Pokémon by name or a specific type</li>
             <li>Click on each type to get info about its damage relations</li>
             <li>Click on each ability for a short description</li>
             <li>Compare the Stats between two Pokémon</li>
