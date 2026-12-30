@@ -53,7 +53,7 @@ export interface TypeListEntry {
   slot: number;
   pokemon: {
     name: string;
-    url: string; 
+    url: string;
   };
 }
 

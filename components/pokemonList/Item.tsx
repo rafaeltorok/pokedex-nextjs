@@ -32,7 +32,12 @@ export default function Item({
     <div className="relative">
       {/* Clickable Pokédex list item */}
       <Link
-        href={formatPokemonLinkParams(regionName, searchQuery, type, pokemon.name)}
+        href={formatPokemonLinkParams(
+          regionName,
+          searchQuery,
+          type,
+          pokemon.name,
+        )}
         aria-label="Pokémon list entry"
         className="
           relative overflow-hidden

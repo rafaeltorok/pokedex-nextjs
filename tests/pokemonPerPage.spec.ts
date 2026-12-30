@@ -9,17 +9,33 @@ test.describe("testing the Pokémon per page selector", () => {
   test("the selector is visible within all the Pokédex pages", async ({
     page,
   }) => {
-    const pokedexPages = ["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"];
+    const pokedexPages = [
+      "kanto",
+      "johto",
+      "hoenn",
+      "sinnoh",
+      "unova",
+      "kalos",
+      "alola",
+      "galar",
+      "paldea",
+    ];
 
     for (const pokedexPage of pokedexPages) {
       // Navigate to the Pokédex page
       await page.goto(`${pokedexPage}`);
 
       // Wait for the page to finish loading
-      await expect(page.getByRole("heading", { name: new RegExp(`${pokedexPage} pokédex`, "i") })).toBeVisible();
+      await expect(
+        page.getByRole("heading", {
+          name: new RegExp(`${pokedexPage} pokédex`, "i"),
+        }),
+      ).toBeVisible();
 
       // Assert it is present within the page
-      await expect(page.getByRole("combobox", { name: /pokémon per page/i })).toBeVisible();
+      await expect(
+        page.getByRole("combobox", { name: /pokémon per page/i }),
+      ).toBeVisible();
     }
   });
 

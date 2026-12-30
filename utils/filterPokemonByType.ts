@@ -5,7 +5,7 @@ import type { TypeListEntry, PokemonApiResource } from "@/types/pokemon";
 // Filter the list based on a specific Pokémon type
 export default async function filterPokemonByType(
   type: string | undefined,
-  pokemonList: PokemonApiResource[]
+  pokemonList: PokemonApiResource[],
 ): Promise<PokemonApiResource[]> {
   // Guards against invalid Pokémon type names
   if (type && allPokemonTypes.includes(type?.trim().toLowerCase())) {
@@ -13,7 +13,9 @@ export default async function filterPokemonByType(
     const pokemonByType: TypeListEntry[] | undefined = response?.pokemon;
 
     if (pokemonByType) {
-      const formattedPokemonTypeList = pokemonByType.map((p: TypeListEntry) => p.pokemon.name.toLowerCase());
+      const formattedPokemonTypeList = pokemonByType.map((p: TypeListEntry) =>
+        p.pokemon.name.toLowerCase(),
+      );
 
       return pokemonList.filter((p: PokemonApiResource) => {
         return formattedPokemonTypeList.includes(p.name.toLowerCase());

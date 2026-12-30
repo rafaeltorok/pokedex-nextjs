@@ -13,7 +13,7 @@ export default async function JohtoList(props: {
     query?: string;
     page?: string;
     limit?: string;
-    type?:  string;
+    type?: string;
   }>;
 }) {
   // Define the region API link

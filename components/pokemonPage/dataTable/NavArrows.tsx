@@ -38,7 +38,12 @@ export default function NavArrows({
           "
         >
           <Link
-            href={formatPokemonLinkParams(regionName, searchQuery, type, previous)}
+            href={formatPokemonLinkParams(
+              regionName,
+              searchQuery,
+              type,
+              previous,
+            )}
           >
             ◀
           </Link>

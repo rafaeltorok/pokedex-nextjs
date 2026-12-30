@@ -100,7 +100,9 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(formatPokemonLinkParams(regionName, searchQuery, type, previous));
+        router.push(
+          formatPokemonLinkParams(regionName, searchQuery, type, previous),
+        );
       }
 
       // Right arrow key
@@ -110,7 +112,9 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(formatPokemonLinkParams(regionName, searchQuery, type, next));
+        router.push(
+          formatPokemonLinkParams(regionName, searchQuery, type, next),
+        );
       }
     }
 
@@ -137,7 +141,9 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(formatPokemonLinkParams(regionName, searchQuery, type, previous));
+        router.push(
+          formatPokemonLinkParams(regionName, searchQuery, type, previous),
+        );
       }
 
       // Next page
@@ -147,7 +153,9 @@ export default function PokeData({
         !showDamageRelations &&
         !showMessage
       ) {
-        router.push(formatPokemonLinkParams(regionName, searchQuery, type, next));
+        router.push(
+          formatPokemonLinkParams(regionName, searchQuery, type, next),
+        );
       }
     },
     delta: 50, // Define the min amount of pixels before a swipe is registered

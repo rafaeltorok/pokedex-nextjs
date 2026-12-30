@@ -41,7 +41,9 @@ export default function TypeSelector() {
         name="type-filter"
         id="type-filter"
         defaultValue={type}
-        onChange={(e) => handleTypeSelection(e.target.value.trim().toLowerCase())}
+        onChange={(e) =>
+          handleTypeSelection(e.target.value.trim().toLowerCase())
+        }
       >
         <option value="none">- select -</option>
         {allPokemonTypes.map((value) => (

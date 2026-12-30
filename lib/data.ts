@@ -100,10 +100,14 @@ export async function getTypeRelations(
 }
 
 // Get the list of all Pokémon with a certain type
-export async function getPokemonByType(typeName: string): Promise<PokemonByType | null> {
+export async function getPokemonByType(
+  typeName: string,
+): Promise<PokemonByType | null> {
   // Guards against an invalid type name
   if (!typeName) return null;
 
-  const response = await axios.get(`https://pokeapi.co/api/v2/type/${typeName}`);
+  const response = await axios.get(
+    `https://pokeapi.co/api/v2/type/${typeName}`,
+  );
   return response.data;
 }
