@@ -13,6 +13,7 @@ export default async function KantoList(props: {
     query?: string;
     page?: string;
     limit?: string;
+    type?: string;
   }>;
 }) {
   // Define the region API link
@@ -22,6 +23,7 @@ export default async function KantoList(props: {
   const searchParams = await props.searchParams;
   const query = searchParams?.query;
   const page = Number(searchParams?.page) || 1;
+  const type = searchParams?.type;
   let itemsPerPage = String(searchParams?.limit);
 
   // Guards against invalid limits set directly on the URL
@@ -48,6 +50,7 @@ export default async function KantoList(props: {
         baseUrl={baseUrl}
         regionName="kanto"
         itemsPerPage={Number(itemsPerPage)}
+        type={type}
       />
     </section>
   );

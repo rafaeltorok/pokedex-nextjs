@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 
+// Utils
+import formatPokemonLinkParams from "@/utils/formatPokemonLinkParams";
+
+// TypeScript types
 interface NavArrowsProps {
   previous: string;
   next: string;
   regionName: string;
   searchQuery: string | undefined;
+  type: string | undefined;
 }
 
 export default function NavArrows({
@@ -14,6 +19,7 @@ export default function NavArrows({
   next,
   regionName,
   searchQuery,
+  type,
 }: NavArrowsProps) {
   return (
     <div>
@@ -32,11 +38,7 @@ export default function NavArrows({
           "
         >
           <Link
-            href={
-              searchQuery
-                ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
-                : `/${regionName}/${previous}`
-            }
+            href={formatPokemonLinkParams(regionName, searchQuery, type, previous)}
           >
             ◀
           </Link>
@@ -58,11 +60,7 @@ export default function NavArrows({
           "
         >
           <Link
-            href={
-              searchQuery
-                ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
-                : `/${regionName}/${next}`
-            }
+            href={formatPokemonLinkParams(regionName, searchQuery, type, next)}
           >
             ▶
           </Link>

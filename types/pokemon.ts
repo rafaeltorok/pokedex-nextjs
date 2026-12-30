@@ -48,3 +48,15 @@ export interface PokemonSpecies {
     url: string;
   };
 }
+
+export interface TypeListEntry {
+  slot: number;
+  pokemon: {
+    name: string;
+    url: string; 
+  };
+}
+
+export interface PokemonByType {
+  pokemon: TypeListEntry[];
+}

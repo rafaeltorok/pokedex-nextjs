@@ -12,6 +12,10 @@ import {
   getTypeRelations,
 } from "@/lib/data";
 
+// Utils
+import formatPokemonLinkParams from "@/utils/formatPokemonLinkParams";
+import filterPokemonByType from "@/utils/filterPokemonByType";
+
 // Components
 import PokeData from "./dataTable/PokeData";
 
@@ -27,6 +31,7 @@ interface PokemonPageProps {
   regionName: string;
   generationIcons: generationName;
   searchQuery: string | undefined;
+  type: string | undefined;
 }
 
 export default async function PokePage({
@@ -35,12 +40,19 @@ export default async function PokePage({
   regionName,
   generationIcons,
   searchQuery,
+  type,
 }: PokemonPageProps) {
-  const pokemonList = await getPokemonList(baseUrl);
+  let pokemonList = await getPokemonList(baseUrl);
   const pokemon = pokemonList.find((p) => p.name === pokeName);
 
+  // 404 not found page
   if (!pokemon) {
     return notFound();
+  }
+
+  // Filter the list based on a specific Pokémon type
+  if (type) {
+    pokemonList = await filterPokemonByType(type, pokemonList);
   }
 
   // Get the Pokémon data from the API
@@ -91,15 +103,12 @@ export default async function PokePage({
         regionName={regionName}
         generationIcons={generationIcons}
         searchQuery={searchQuery}
+        type={type}
       />
 
       {/* Return button */}
       <Link
-        href={
-          searchQuery
-            ? `/${regionName}?query=${encodeURIComponent(searchQuery)}`
-            : `/${regionName}`
-        }
+        href={formatPokemonLinkParams(regionName, searchQuery, type)}
         className="
           w-full p-2
           mx-auto my-5 text-xl text-center

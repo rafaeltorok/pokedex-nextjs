@@ -25,10 +25,20 @@ export default function ListLoading() {
           "
         />
 
+        {/* Type filter selector */}
+        <div
+          className="
+            h-[25px] w-[250px]
+            mx-auto mb-4
+            bg-gray-400/75 dark:bg-gray-700/75
+            rounded-xl
+          "
+        />
+
         {/* Pokémon per page selector */}
         <div
           className="
-            h-[25px] w-[225px]
+            h-[25px] w-[200px]
             mx-auto mb-4
             bg-gray-400/75 dark:bg-gray-700/75
             rounded-xl

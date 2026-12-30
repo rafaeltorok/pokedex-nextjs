@@ -4,6 +4,10 @@ import { getPokemonList, getPokemon } from "@/lib/data";
 // Components
 import SearchBar from "@/components/SearchBar";
 import ListContainer from "./ListContainer";
+import TypeSelector from "./TypeSelector";
+
+// Utils
+import filterPokemonByType from "@/utils/filterPokemonByType";
 
 // TypeScript types
 import type { PokemonApiResource } from "@/types/pokemon";
@@ -14,6 +18,7 @@ interface PageProps {
   baseUrl: string;
   regionName: string;
   itemsPerPage: number;
+  type: string | undefined;
 }
 
 export default async function Page({
@@ -22,6 +27,7 @@ export default async function Page({
   baseUrl,
   regionName,
   itemsPerPage,
+  type,
 }: PageProps) {
   let pokemonList: PokemonApiResource[] = await getPokemonList(baseUrl);
 
@@ -30,6 +36,11 @@ export default async function Page({
     pokemonList = pokemonList.filter((p) => {
       return p.name.includes(query.toLowerCase());
     });
+  }
+
+  // Filter the list based on a specific Pokémon type
+  if (type) {
+    pokemonList = await filterPokemonByType(type, pokemonList);
   }
 
   // Define the total amount of pages to be displayed
@@ -66,6 +77,9 @@ export default async function Page({
     <div className="mx-auto text-center">
       <SearchBar />
 
+      {/* Filters the list based on a specific Pokémon type */}
+      <TypeSelector />
+
       {paginatedDataWithIds.length > 0 ? (
         <ListContainer
           paginatedData={paginatedDataWithIds}
@@ -74,6 +88,7 @@ export default async function Page({
           currentPage={currentPage}
           searchQuery={query}
           totalPokemon={pokemonList.length}
+          type={type}
         />
       ) : (
         <h2 className="my-5">No pokémon found</h2>

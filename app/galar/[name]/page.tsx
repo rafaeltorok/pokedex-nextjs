@@ -25,6 +25,7 @@ export default async function GalarPokePage({
   params: Promise<{ name: string }>;
   searchParams?: Promise<{
     query?: string;
+    type?: string;
   }>;
 }) {
   // Get the name from the URL
@@ -33,6 +34,7 @@ export default async function GalarPokePage({
   // Extract the query search term
   const searchParamsPromise = await searchParams;
   const query = searchParamsPromise?.query?.trim() || "";
+  const type = searchParamsPromise?.type?.trim().toLowerCase() || "";
 
   // Create the API url
   const baseUrl = "https://pokeapi.co/api/v2/pokemon?offset=809&limit=96";
@@ -45,6 +47,7 @@ export default async function GalarPokePage({
         regionName="galar"
         generationIcons="generation-viii"
         searchQuery={query}
+        type={type}
       />
     </section>
   );
