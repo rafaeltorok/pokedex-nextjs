@@ -25,6 +25,7 @@ export default async function JohtoPokePage({
   params: Promise<{ name: string }>;
   searchParams?: Promise<{
     query?: string;
+    type?: string;
   }>;
 }) {
   // Get the name from the URL
@@ -33,6 +34,7 @@ export default async function JohtoPokePage({
   // Extract the query search term
   const searchParamsPromise = await searchParams;
   const query = searchParamsPromise?.query?.trim() || "";
+  const type = searchParamsPromise?.type?.trim().toLowerCase() || "";
 
   // Create the API url
   const baseUrl = "https://pokeapi.co/api/v2/pokemon?offset=151&limit=100";
@@ -45,6 +47,7 @@ export default async function JohtoPokePage({
         regionName="johto"
         generationIcons="generation-v"
         searchQuery={query}
+        type={type}
       />
     </section>
   );

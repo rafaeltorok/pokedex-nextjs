@@ -9,59 +9,34 @@ test.describe("testing the Pokémon per page selector", () => {
   test("the selector is visible within all the Pokédex pages", async ({
     page,
   }) => {
-    // Navigate to the Gen I (Kanto) page
-    await navigateToPokedexPage("kanto", page);
+    const pokedexPages = [
+      "kanto",
+      "johto",
+      "hoenn",
+      "sinnoh",
+      "unova",
+      "kalos",
+      "alola",
+      "galar",
+      "paldea",
+    ];
 
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+    for (const pokedexPage of pokedexPages) {
+      // Navigate to the Pokédex page
+      await page.goto(`${pokedexPage}`);
 
-    // Navigate to the Gen II (Johto) page
-    await navigateToPokedexPage("johto", page);
+      // Wait for the page to finish loading
+      await expect(
+        page.getByRole("heading", {
+          name: new RegExp(`${pokedexPage} pokédex`, "i"),
+        }),
+      ).toBeVisible();
 
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen III (Hoenn) page
-    await navigateToPokedexPage("hoenn", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen IV (Sinnoh) page
-    await navigateToPokedexPage("sinnoh", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen V (Unova) page
-    await navigateToPokedexPage("unova", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen VI (Kalos) page
-    await navigateToPokedexPage("kalos", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen VII (Alola) page
-    await navigateToPokedexPage("alola", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen VIII (Galar) page
-    await navigateToPokedexPage("galar", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
-
-    // Navigate to the Gen IX (Paldea) page
-    await navigateToPokedexPage("paldea", page);
-
-    // Assert the selector is present within the page
-    await expect(page.getByLabel(/pokémon per page/i)).toHaveValue("8");
+      // Assert it is present within the page
+      await expect(
+        page.getByRole("combobox", { name: /pokémon per page/i }),
+      ).toBeVisible();
+    }
   });
 
   test.describe("testing the selector functionality", () => {

@@ -5,6 +5,7 @@ import Image from "next/image";
 
 // Utils
 import capitalize from "@/utils/capitalize";
+import formatPokemonLinkParams from "@/utils/formatPokemonLinkParams";
 
 // TypeScript types
 import type { PokemonApiResource } from "@/types/pokemon";
@@ -15,6 +16,7 @@ interface ItemProps {
   regionName: string;
   id: number;
   searchQuery: string | undefined;
+  type: string | undefined;
 }
 
 export default function Item({
@@ -22,6 +24,7 @@ export default function Item({
   regionName,
   id,
   searchQuery,
+  type,
 }: ItemProps) {
   const [isIconLoading, setIsIconLoading] = useState(true);
 
@@ -29,11 +32,12 @@ export default function Item({
     <div className="relative">
       {/* Clickable Pokédex list item */}
       <Link
-        href={
-          searchQuery
-            ? `/${regionName}/${pokemon.name}?query=${searchQuery}`
-            : `/${regionName}/${pokemon.name}`
-        }
+        href={formatPokemonLinkParams(
+          regionName,
+          searchQuery,
+          type,
+          pokemon.name,
+        )}
         aria-label="Pokémon list entry"
         className="
           relative overflow-hidden

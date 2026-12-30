@@ -4,6 +4,7 @@ import type {
   PokemonApiResource,
   Pokemon,
   PokemonSpecies,
+  PokemonByType,
 } from "@/types/pokemon";
 import type { EvolutionChain } from "@/types/evolutionChain";
 import type { AbilityDescription } from "@/types/abilities";
@@ -95,5 +96,18 @@ export async function getTypeRelations(
   if (!url) return null;
 
   const response = await axios.get(url);
+  return response.data;
+}
+
+// Get the list of all Pokémon with a certain type
+export async function getPokemonByType(
+  typeName: string,
+): Promise<PokemonByType | null> {
+  // Guards against an invalid type name
+  if (!typeName) return null;
+
+  const response = await axios.get(
+    `https://pokeapi.co/api/v2/type/${typeName}`,
+  );
   return response.data;
 }

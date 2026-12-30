@@ -5,6 +5,9 @@ import { SwipeEventData, useSwipeable } from "react-swipeable";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+// Utils
+import formatPokemonLinkParams from "@/utils/formatPokemonLinkParams";
+
 // Components
 import Title from "./sections/Title";
 import SpritePicture from "@/components/pokemonPage/dataTable/sections/SpritePicture";
@@ -34,6 +37,7 @@ interface PokeDataProps {
   regionName: string;
   generationIcons: generationName;
   searchQuery: string | undefined;
+  type: string | undefined;
 }
 
 export default function PokeData({
@@ -46,6 +50,7 @@ export default function PokeData({
   regionName,
   generationIcons,
   searchQuery,
+  type,
 }: PokeDataProps) {
   const router = useRouter();
 
@@ -96,9 +101,7 @@ export default function PokeData({
         !showMessage
       ) {
         router.push(
-          searchQuery
-            ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
-            : `/${regionName}/${previous}`,
+          formatPokemonLinkParams(regionName, searchQuery, type, previous),
         );
       }
 
@@ -110,9 +113,7 @@ export default function PokeData({
         !showMessage
       ) {
         router.push(
-          searchQuery
-            ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
-            : `/${regionName}/${next}`,
+          formatPokemonLinkParams(regionName, searchQuery, type, next),
         );
       }
     }
@@ -127,6 +128,7 @@ export default function PokeData({
     showDamageRelations,
     showMessage,
     searchQuery,
+    type,
   ]);
 
   // Handles the Touch screen swipe to change the page
@@ -140,9 +142,7 @@ export default function PokeData({
         !showMessage
       ) {
         router.push(
-          searchQuery
-            ? `/${regionName}/${previous}?query=${encodeURIComponent(searchQuery)}`
-            : `/${regionName}/${previous}`,
+          formatPokemonLinkParams(regionName, searchQuery, type, previous),
         );
       }
 
@@ -154,9 +154,7 @@ export default function PokeData({
         !showMessage
       ) {
         router.push(
-          searchQuery
-            ? `/${regionName}/${next}?query=${encodeURIComponent(searchQuery)}`
-            : `/${regionName}/${next}`,
+          formatPokemonLinkParams(regionName, searchQuery, type, next),
         );
       }
     },
@@ -236,6 +234,7 @@ export default function PokeData({
             next={next}
             regionName={regionName}
             searchQuery={searchQuery}
+            type={type}
           />
         </div>
 

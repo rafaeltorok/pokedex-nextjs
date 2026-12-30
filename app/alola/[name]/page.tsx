@@ -25,6 +25,7 @@ export default async function AlolaPokePage({
   params: Promise<{ name: string }>;
   searchParams?: Promise<{
     query?: string;
+    type?: string;
   }>;
 }) {
   // Get the name from the URL
@@ -33,6 +34,7 @@ export default async function AlolaPokePage({
   // Extract the query search term
   const searchParamsPromise = await searchParams;
   const query = searchParamsPromise?.query?.trim() || "";
+  const type = searchParamsPromise?.type?.trim().toLowerCase() || "";
 
   // Create the API url
   const baseUrl = "https://pokeapi.co/api/v2/pokemon?offset=721&limit=88";
@@ -45,6 +47,7 @@ export default async function AlolaPokePage({
         regionName="alola"
         generationIcons="generation-vii"
         searchQuery={query}
+        type={type}
       />
     </section>
   );

@@ -18,6 +18,7 @@ interface ListContainerProps {
   currentPage: number;
   searchQuery: string | undefined;
   totalPokemon: number;
+  type: string | undefined;
 }
 
 export default function ListContainer({
@@ -27,6 +28,7 @@ export default function ListContainer({
   currentPage,
   searchQuery,
   totalPokemon,
+  type,
 }: ListContainerProps) {
   const { isPending, navigate } = useNavigation();
 
@@ -53,6 +55,7 @@ export default function ListContainer({
         isPending={isPending}
         navigate={navigate}
         searchQuery={searchQuery}
+        type={type}
       />
 
       {/* Page navigation controls */}

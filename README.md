@@ -14,6 +14,8 @@
 
 - Compare two Pokémon stats values on the **Compare** page.
 
+- Filter the Pokédex list by name or by a Pokémon type.
+
 ### Screenshots
 
 #### Desktop web UI
