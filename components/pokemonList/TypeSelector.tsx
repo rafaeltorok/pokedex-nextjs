@@ -14,7 +14,13 @@ export default function TypeSelector() {
   const { replace } = useRouter();
 
   // Get the current type option from the URL, if available
-  const type = searchParams.get("type")?.toString();
+  const type = searchParams.get("type");
+  const normalizedType = type?.trim().toLowerCase() || "";
+
+  // Guards against invalid Pokémon types to filter the list
+  const validType = allPokemonTypes.includes(normalizedType)
+    ? normalizedType
+    : "none";
 
   function handleTypeSelection(type: string): void {
     const params = new URLSearchParams(searchParams);
@@ -23,8 +29,8 @@ export default function TypeSelector() {
     params.set("page", "1");
 
     // Add the type option into the URL params
-    if (type && !allPokemonTypes.includes(type)) {
-      // Prevents invalid type names
+    if (type === "none") {
+      // Remove the type URL param when the user selects none
       params.delete("type");
     } else {
       params.set("type", type);
@@ -40,7 +46,7 @@ export default function TypeSelector() {
         className="bg-black color-white border border-gray-700 rounded px-1 ml-2"
         name="type-filter"
         id="type-filter"
-        defaultValue={type}
+        value={validType}
         onChange={(e) =>
           handleTypeSelection(e.target.value.trim().toLowerCase())
         }
