@@ -34,7 +34,7 @@ export default async function Page({
   // Filter the list by Pokémon name
   if (query) {
     pokemonList = pokemonList.filter((p) => {
-      return p.name.includes(query.toLowerCase());
+      return p.name.includes(query.trim().toLowerCase());
     });
   }
 
