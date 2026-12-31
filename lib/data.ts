@@ -10,7 +10,7 @@ import type { EvolutionChain } from "@/types/evolutionChain";
 import type { AbilityDescription } from "@/types/abilities";
 import type { TypeDetails } from "@/types/pokeTypes";
 
-// Get all Pokémons from a particular region/generation
+// Get all Pokémon from a particular region/generation
 export async function getPokemonList(
   url: string,
 ): Promise<PokemonApiResource[]> {

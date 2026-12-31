@@ -8,8 +8,8 @@ export default async function filterPokemonByType(
   pokemonList: PokemonApiResource[],
 ): Promise<PokemonApiResource[]> {
   // Guards against invalid Pokémon type names
-  if (type && allPokemonTypes.includes(type?.trim().toLowerCase())) {
-    const response = await getPokemonByType(type.trim().toLowerCase());
+  if (type && allPokemonTypes.includes(type)) {
+    const response = await getPokemonByType(type);
     const pokemonByType: TypeListEntry[] | undefined = response?.pokemon;
 
     if (pokemonByType) {

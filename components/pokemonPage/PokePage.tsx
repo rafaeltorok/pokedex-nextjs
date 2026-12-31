@@ -23,13 +23,13 @@ import PokeData from "./dataTable/PokeData";
 import type { Pokemon } from "@/types/pokemon";
 import type { AbilityData, FlavorText } from "@/types/abilities";
 import type { TypeDetails } from "@/types/pokeTypes";
-import type { generationName } from "@/types/icons";
+import type { GenerationName } from "@/types/icons";
 
 interface PokemonPageProps {
   pokeName: string;
   baseUrl: string;
   regionName: string;
-  generationIcons: generationName;
+  generationIcons: GenerationName;
   searchQuery: string | undefined;
   type: string | undefined;
 }

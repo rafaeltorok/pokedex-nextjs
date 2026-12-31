@@ -25,7 +25,7 @@ import type { EvolutionChain } from "@/types/evolutionChain";
 import type { AbilityData } from "@/types/abilities";
 import type { TypeDetails } from "@/types/pokeTypes";
 import type { DamageRelations } from "@/types/pokeTypes";
-import type { generationName } from "@/types/icons";
+import type { GenerationName } from "@/types/icons";
 
 interface PokeDataProps {
   pokemonList: PokemonApiResource[];
@@ -35,7 +35,7 @@ interface PokeDataProps {
   normalAbility: AbilityData;
   hiddenAbility: AbilityData;
   regionName: string;
-  generationIcons: generationName;
+  generationIcons: GenerationName;
   searchQuery: string | undefined;
   type: string | undefined;
 }

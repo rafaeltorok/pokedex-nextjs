@@ -1,5 +1,5 @@
 // Types for the list thumbnail icons
-export type generationName =
+export type GenerationName =
   | "generation-i"
   | "generation-ii"
   | "generation-iii"
