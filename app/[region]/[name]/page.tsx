@@ -16,11 +16,11 @@ export async function generateMetadata({
 }: {
   params: Promise<{
     region: string;
-    name: string
+    name: string;
   }>;
 }): Promise<Metadata> {
   const { region, name } = await params;
-  
+
   // Extract the respective region data
   const regionData = regions[region as keyof typeof regions];
 

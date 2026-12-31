@@ -46,6 +46,6 @@ const regions: Region = {
     baseUrl: "https://pokeapi.co/api/v2/pokemon?offset=905&limit=120",
     generationIcons: "generation-ix",
   },
-}
+};
 
 export default regions;
